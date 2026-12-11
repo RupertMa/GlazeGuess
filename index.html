@@ -3,57 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>釉料猜猜乐 · Glaze Lab Quiz</title>
+  <title>釉料猜猜乐 · Glaze Lab Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --clay-bg: #F6F2EB;
-      --clay-ink: #2C2A29;
-      --kiln-terracotta: #9E472A;
-      --kiln-terracotta-light: #B85D3B;
-      --celadon-sage: #5E7464;
+      --stone-bg: #F5F0E6;
+      --porcelain: #FFFDF9;
+      --kiln-ink: #1F1D1B;
+      --clay-muted: #786E65;
+      --terracotta: #A64B2A;
+      --terracotta-hover: #8E3D20;
+      --celadon: #5A7A67;
+      --hairline: #E6DDD0;
     }
+
     body {
-      background-color: var(--clay-bg);
-      color: var(--clay-ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--stone-bg);
+      background-image:
+        radial-gradient(at 15% 10%, rgba(166, 75, 42, 0.05) 0px, transparent 48%),
+        radial-gradient(at 88% 18%, rgba(90, 122, 103, 0.07) 0px, transparent 52%),
+        radial-gradient(at 50% 95%, rgba(185, 120, 50, 0.05) 0px, transparent 50%);
+      color: var(--kiln-ink);
+      font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
     }
+
+    .font-serif-editorial {
+      font-family: "Noto Serif SC", "Cormorant Garamond", Georgia, serif;
+    }
+
+    .font-mono-num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .porcelain-card {
+      background: var(--porcelain);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 10px 30px -12px rgba(31, 29, 27, 0.08), 0 2px 6px -2px rgba(31, 29, 27, 0.04);
+    }
+
     .studio-hero {
-      background: linear-gradient(140deg, #2C2A29 0%, #4A372D 60%, #634434 100%);
+      background:
+        radial-gradient(circle at 85% 20%, rgba(212, 132, 90, 0.24), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(127, 163, 141, 0.20), transparent 50%),
+        linear-gradient(135deg, #1E1C1A 0%, #342923 55%, #4A352A 100%);
     }
+
     .btn-kiln {
-      background: linear-gradient(135deg, #9E472A 0%, #B85D3B 100%);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+      background: linear-gradient(135deg, #A64B2A 0%, #BE5F3C 100%);
+      box-shadow: 0 10px 24px -6px rgba(166, 75, 42, 0.42);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, opacity 0.16s ease;
     }
     .btn-kiln:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(158, 71, 42, 0.28);
+      transform: translateY(-1.5px);
+      box-shadow: 0 14px 28px -6px rgba(166, 75, 42, 0.5);
     }
     .btn-kiln:active:not(:disabled) {
       transform: translateY(0);
     }
+
     .opt-card {
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+      background: #FAF6F0;
+      border: 1.5px solid #E5DCD0;
+      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
     }
     .opt-card:hover:not(.locked) {
-      border-color: #B85D3B;
-      background-color: #FCF7F2;
+      border-color: #C27455;
+      background: #FFFDF9;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -8px rgba(31, 29, 27, 0.14);
     }
     .opt-card.selected {
-      border-color: #9E472A;
-      background-color: #FDF2EC;
-      box-shadow: 0 0 0 2px rgba(158, 71, 42, 0.16);
+      border-color: #A64B2A;
+      background: #FDF3ED;
+      box-shadow: 0 0 0 3px rgba(166, 75, 42, 0.14);
     }
     .opt-card.correct {
-      border-color: #2F7D4E !important;
-      background-color: #EAF6EE !important;
-      box-shadow: 0 0 0 2px rgba(47, 125, 78, 0.18);
+      border-color: #2E7D4F !important;
+      background: #ECF8F0 !important;
+      box-shadow: 0 0 0 3px rgba(46, 125, 79, 0.16);
     }
     .opt-card.wrong {
       border-color: #C43E35 !important;
-      background-color: #FCECEB !important;
-      box-shadow: 0 0 0 2px rgba(196, 62, 53, 0.16);
+      background: #FDF0EF !important;
+      box-shadow: 0 0 0 3px rgba(196, 62, 53, 0.14);
     }
+
+    /* Ceramic glaze bead sheen */
+    .glaze-orb {
+      box-shadow:
+        inset -3px -4px 7px rgba(0, 0, 0, 0.25),
+        inset 3px 3px 6px rgba(255, 255, 255, 0.42),
+        0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .view-fade {
+      animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .toast-enter {
       animation: toastSlide 0.22s ease forwards;
     }
@@ -61,276 +116,366 @@
       from { opacity: 0; transform: translate(-50%, 14px); }
       to { opacity: 1; transform: translate(-50%, 0); }
     }
+
+    /* Language mode filters */
+    body[data-lang="zh"] .lang-en { display: none !important; }
+    body[data-lang="en"] .lang-zh { display: none !important; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-amber-200/70">
-  <!-- Sticky Top Navigation -->
-  <header class="sticky top-0 z-30 bg-[#2C2A29]/95 backdrop-blur border-b border-stone-700/60 text-stone-100">
-    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
-      <button id="nav-home-btn" type="button" class="flex items-center gap-2 text-left hover:opacity-90">
-        <span class="text-xl" aria-hidden="true">🏺</span>
-        <span class="font-semibold tracking-wide text-sm sm:text-base">釉料猜猜乐 <span class="text-amber-200/90 font-normal">· Glaze Lab</span></span>
+<body class="min-h-screen antialiased selection:bg-amber-200/70" data-lang="both">
+  <!-- Glassmorphic Studio Header -->
+  <header class="sticky top-0 z-30 bg-[#FFFDF9]/85 backdrop-blur-md border-b border-[#E6DDD0]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <button id="nav-home-btn" type="button" class="flex items-center gap-2.5 text-left group">
+        <span class="w-9 h-9 rounded-xl bg-[#1F1D1B] text-amber-200 flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition">🏺</span>
+        <div class="leading-tight">
+          <div class="font-serif-editorial font-bold text-base sm:text-lg text-[#1F1D1B] tracking-tight">
+            <span class="lang-zh">釉料猜猜乐</span>
+            <span class="lang-en text-sm font-sans font-semibold text-[#786E65] ml-1">Glaze Lab</span>
+          </div>
+          <div class="hidden sm:block text-[11px] text-[#8C8277]">Ceramic Chemistry Deduction Game</div>
+        </div>
       </button>
-      <div class="flex items-center gap-2">
-        <button id="sound-toggle-btn" type="button" class="text-xs px-2.5 py-1.5 rounded-full bg-stone-800 hover:bg-stone-700 border border-stone-600/80 text-stone-200 transition">
-          🔊 音效 ON
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Bilingual Toggle -->
+        <button id="lang-toggle-btn" type="button" title="Switch language display" class="text-xs px-2.5 py-1.5 rounded-full bg-[#F3EDE3] hover:bg-[#EAE1D3] text-[#4A433C] font-medium border border-[#E2D8C9] transition">
+          中/EN
         </button>
-        <button id="deploy-guide-btn" type="button" class="text-xs px-3 py-1.5 rounded-full bg-amber-600/90 hover:bg-amber-500 text-white font-medium transition">
-          🚀 免费部署 · Host Free
+        <!-- Sound Toggle -->
+        <button id="sound-toggle-btn" type="button" class="text-xs px-2.5 py-1.5 rounded-full bg-[#F3EDE3] hover:bg-[#EAE1D3] text-[#4A433C] font-medium border border-[#E2D8C9] transition">
+          🔊
+        </button>
+        <!-- Free Deploy Guide -->
+        <button id="deploy-guide-btn" type="button" class="text-xs px-3 py-1.5 rounded-full bg-[#1F1D1B] hover:bg-[#3A3430] text-amber-100 font-medium transition shadow-sm">
+          🚀 <span class="hidden sm:inline">免费部署 · </span>Host
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="max-w-3xl mx-auto px-4 py-6 pb-16">
-    <!-- HOME VIEW -->
-    <section id="view-home" class="space-y-5">
-      <div class="studio-hero rounded-3xl p-6 sm:p-8 text-stone-100 shadow-xl">
-        <span class="inline-block text-[11px] tracking-widest uppercase bg-white/15 text-amber-200 px-3 py-1 rounded-full mb-4">
-          🏺 Ceramic Glaze Quiz · 陶瓷釉料实验室
-        </span>
-        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-1">釉料配方猜猜乐</h1>
-        <p class="text-amber-200/95 text-base sm:text-lg font-medium mb-4">Guess the Glaze from Its Real Recipe</p>
-        <p class="text-stone-200 text-sm sm:text-base leading-relaxed">
-          根据真实公开的陶瓷釉料配方（原料与百分比），推理它的烧成温度、烧成气氛与最终釉色！
+  <!-- Main Workspace -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10 pb-20">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view-fade max-w-3xl mx-auto space-y-6">
+      <!-- Editorial Studio Hero -->
+      <div class="studio-hero rounded-[28px] p-7 sm:p-10 text-stone-100 shadow-2xl relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 text-[11px] tracking-[0.16em] uppercase bg-white/10 backdrop-blur-sm text-amber-200 px-3.5 py-1.5 rounded-full border border-white/15 mb-5">
+          <span>✦</span>
+          <span>Ceramic Glaze Chemistry Studio · 陶瓷釉料实验室</span>
+        </div>
+
+        <h1 class="font-serif-editorial text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+          <span class="lang-zh block">釉料配方猜猜乐</span>
+          <span class="lang-en block text-amber-200/95 text-xl sm:text-2xl font-normal italic mt-1.5">Guess the Glaze from Its Real Recipe</span>
+        </h1>
+
+        <p class="lang-zh text-stone-200/95 text-sm sm:text-base mt-5 leading-relaxed max-w-xl">
+          看懂长石、石英、白云石与熔块的比例密码——仅凭真实公开的矿物配方，推理烧成温度、窑炉气氛与最终釉色。
         </p>
-        <p class="text-stone-400 text-xs sm:text-sm mt-1">
-          Inspect verified ceramic glaze recipes and deduce firing range, kiln atmosphere, and fired color.
+        <p class="lang-en text-stone-400 text-xs sm:text-sm mt-1.5 leading-relaxed max-w-xl">
+          Decode feldspar, silica, dolomite, and frit ratios. Deduce firing cone, kiln atmosphere, and fired color from verified real-world glaze formulas.
         </p>
-      </div>
 
-      <!-- Stats Row -->
-      <div class="grid grid-cols-2 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-stone-200/90 shadow-sm text-center">
-          <div id="home-bank-size" class="text-3xl font-bold text-[#9E472A]">10</div>
-          <div class="text-sm font-semibold text-stone-800 mt-1">真实验证配方</div>
-          <div class="text-xs text-stone-500">Verified Online Recipes</div>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-stone-200/90 shadow-sm text-center">
-          <div id="home-best-score" class="text-3xl font-bold text-[#9E472A]">0 / 30</div>
-          <div class="text-sm font-semibold text-stone-800 mt-1">历史最高分</div>
-          <div class="text-xs text-stone-500">Personal Best Score</div>
-        </div>
-      </div>
-
-      <!-- How to Play -->
-      <div class="bg-white rounded-2xl p-6 border border-stone-200/90 shadow-sm">
-        <div class="flex items-baseline gap-2 mb-4">
-          <h2 class="text-base font-bold text-stone-900">玩法说明</h2>
-          <span class="text-xs text-stone-500">How to Play</span>
-        </div>
-        <div class="space-y-3.5">
-          <div class="flex items-start gap-3">
-            <span class="w-7 h-7 rounded-lg bg-[#F4EAE0] text-[#9E472A] text-xs font-bold flex items-center justify-center shrink-0">01</span>
-            <div>
-              <p class="text-sm font-medium text-stone-800">每题展示一个真实釉料配方（原料中英文 + 百分比）</p>
-              <p class="text-xs text-stone-500">Read a real ceramic glaze recipe with exact material percentages.</p>
-            </div>
+        <!-- Tactile Ceramic Glaze Swatch Ribbon -->
+        <div class="mt-7 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="glaze-orb w-7 h-7 rounded-full" style="background:#7FA38D;" title="Celadon 青瓷绿"></span>
+            <span class="glaze-orb w-7 h-7 rounded-full" style="background:#2B1D17;" title="Tenmoku 天目黑"></span>
+            <span class="glaze-orb w-7 h-7 rounded-full" style="background:#8C1D24;" title="Oxblood 铜红"></span>
+            <span class="glaze-orb w-7 h-7 rounded-full" style="background:#C96D3B;" title="Shino 志野橘"></span>
+            <span class="glaze-orb w-7 h-7 rounded-full" style="background:#3B6487;" title="Floating Blue 浮蓝"></span>
+            <span class="glaze-orb w-7 h-7 rounded-full" style="background:#EAE4D8;" title="Dolomite Matte 哑光白"></span>
+            <span class="text-[11px] text-stone-400 ml-1.5">10 Classic Glazes</span>
           </div>
-          <div class="flex items-start gap-3">
-            <span class="w-7 h-7 rounded-lg bg-[#F4EAE0] text-[#9E472A] text-xs font-bold flex items-center justify-center shrink-0">02</span>
-            <div>
-              <p class="text-sm font-medium text-stone-800">同时猜测：烧成温度 · 烧成气氛 · 烧成釉色（每题 3 分）</p>
-              <p class="text-xs text-stone-500">Guess Firing Temperature, Atmosphere &amp; Fired Color (3 pts each).</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="w-7 h-7 rounded-lg bg-[#F4EAE0] text-[#9E472A] text-xs font-bold flex items-center justify-center shrink-0">03</span>
-            <div>
-              <p class="text-sm font-medium text-stone-800">揭晓实拍釉面照片、化学原理解析与 Digitalfire 原文链接</p>
-              <p class="text-xs text-stone-500">Reveal the real fired photo, chemistry notes, and clickable Digitalfire reference URL.</p>
-            </div>
-          </div>
+          <button id="start-quiz-btn" type="button" class="btn-kiln w-full sm:w-auto px-7 py-3.5 rounded-full text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2">
+            <span>开始挑战 (10 题) · Start Quiz</span>
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
       </div>
 
-      <!-- Round Size Selector (auto-shown when bank grows > 10) -->
-      <div id="round-selector-card" class="hidden bg-white rounded-2xl p-5 border border-stone-200/90 shadow-sm">
+      <!-- Studio Metrics Strip -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-4">
+        <div class="porcelain-card rounded-2xl p-4 sm:p-5 text-center">
+          <div id="home-bank-size" class="font-mono-num text-2xl sm:text-3xl font-bold text-[#A64B2A]">10</div>
+          <div class="lang-zh text-xs sm:text-sm font-semibold text-stone-800 mt-1">通用矿物配方</div>
+          <div class="lang-en text-[11px] text-stone-500">Verified Recipes</div>
+        </div>
+        <div class="porcelain-card rounded-2xl p-4 sm:p-5 text-center">
+          <div id="home-best-score" class="font-mono-num text-2xl sm:text-3xl font-bold text-[#5A7A67]">0 / 30</div>
+          <div class="lang-zh text-xs sm:text-sm font-semibold text-stone-800 mt-1">历史最高分</div>
+          <div class="lang-en text-[11px] text-stone-500">Personal Best</div>
+        </div>
+        <div class="porcelain-card rounded-2xl p-4 sm:p-5 text-center">
+          <div class="font-mono-num text-2xl sm:text-3xl font-bold text-[#1F1D1B]">3D</div>
+          <div class="lang-zh text-xs sm:text-sm font-semibold text-stone-800 mt-1">温度·气氛·釉色</div>
+          <div class="lang-en text-[11px] text-stone-500">Cone·Atmo·Color</div>
+        </div>
+      </div>
+
+      <!-- Round Size Selector (auto-unlocks when bank > 10) -->
+      <div id="round-selector-card" class="hidden porcelain-card rounded-2xl p-5">
         <div class="flex items-baseline gap-2 mb-3">
-          <h2 class="text-sm font-bold text-stone-900">本轮题数</h2>
-          <span class="text-xs text-stone-500">Questions per Round</span>
+          <h2 class="lang-zh text-sm font-bold text-stone-900">选择本轮题数</h2>
+          <span class="lang-en text-xs text-stone-500">Round Length</span>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <button id="mode-10-btn" type="button" class="opt-card selected rounded-xl py-2.5 px-3 text-sm font-semibold border-2 border-stone-200">
+          <button id="mode-10-btn" type="button" class="opt-card selected rounded-xl py-2.5 px-4 text-sm font-semibold">
             10 题挑战 · 10 Qs
           </button>
-          <button id="mode-all-btn" type="button" class="opt-card rounded-xl py-2.5 px-3 text-sm font-semibold border-2 border-stone-200">
+          <button id="mode-all-btn" type="button" class="opt-card rounded-xl py-2.5 px-4 text-sm font-semibold">
             全部题库 · All
           </button>
         </div>
       </div>
 
-      <button id="start-quiz-btn" type="button" class="btn-kiln w-full py-4 px-6 rounded-full text-white font-semibold text-base shadow-lg">
-        开始挑战 (10 题) · Start Quiz
-      </button>
+      <!-- How to Play Editorial Cards -->
+      <div class="porcelain-card rounded-2xl p-6">
+        <div class="flex items-baseline justify-between mb-5">
+          <div class="flex items-baseline gap-2">
+            <h2 class="font-serif-editorial text-lg font-bold text-stone-900 lang-zh">如何推理一道釉料</h2>
+            <span class="text-xs uppercase tracking-wider text-stone-400 lang-en">How to Deduce a Glaze</span>
+          </div>
+          <span class="hidden sm:inline-block text-[11px] text-stone-400">快捷键: H 提示 · Enter 提交</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-[#FAF6F0] border border-[#ECE4D8]">
+            <div class="font-mono-num text-xs font-bold text-[#A64B2A] mb-1.5">01 · READ RECIPE</div>
+            <p class="lang-zh text-sm font-semibold text-stone-800">分析基础原料与外加剂</p>
+            <p class="lang-en text-xs text-stone-500 mt-1">Inspect base flux/silica ratios and added colorants.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAF6F0] border border-[#ECE4D8]">
+            <div class="font-mono-num text-xs font-bold text-[#A64B2A] mb-1.5">02 · DEDUCE 3 TRAITS</div>
+            <p class="lang-zh text-sm font-semibold text-stone-800">判断温度、气氛与釉色</p>
+            <p class="lang-en text-xs text-stone-500 mt-1">Predict Cone range, Reduction/Oxidation, and fired color (3 pts/Q).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAF6F0] border border-[#ECE4D8]">
+            <div class="font-mono-num text-xs font-bold text-[#A64B2A] mb-1.5">03 · REVEAL &amp; LEARN</div>
+            <p class="lang-zh text-sm font-semibold text-stone-800">揭晓实拍图与化学解析</p>
+            <p class="lang-en text-xs text-stone-500 mt-1">See real fired photos, chemistry insights, and verified links.</p>
+          </div>
+        </div>
+      </div>
 
-      <p class="text-center text-xs text-stone-500 leading-relaxed">
-        全部 10 道题均采用通用矿物原料经典配方（源自 Glazy、Ceramic Arts Network 与 Digitalfire），代码内 <code class="px-1.5 py-0.5 bg-stone-200/80 rounded text-stone-700">GLAZE_QUESTIONS</code> 可直接扩展至 50+ 题。<br />
-        All 10 recipes use universal ceramic raw materials (verified from Glazy, Ceramic Arts Network &amp; Digitalfire). Expandable to 50+ questions.
+      <p class="text-center text-xs text-[#8C8277] leading-relaxed">
+        <span class="lang-zh">全部 10 道题均采用通用矿物原料经典配方（源自 Glazy、Ceramic Arts Network 与 Digitalfire），代码内 <code class="px-1.5 py-0.5 bg-[#EAE2D6] rounded text-stone-700">GLAZE_QUESTIONS</code> 可直接扩展至 50+ 题。</span>
+        <span class="lang-en block mt-1">All 10 recipes use universal ceramic raw materials (verified from Glazy, Ceramic Arts Network &amp; Digitalfire). Expandable to 50+ questions.</span>
       </p>
     </section>
 
-    <!-- QUIZ VIEW -->
-    <section id="view-quiz" class="hidden space-y-5">
-      <!-- Progress & Score -->
-      <div>
-        <div class="flex items-center justify-between text-sm mb-2">
-          <span id="quiz-progress-label" class="font-semibold text-stone-700">第 1 / 10 题 · Q1/10</span>
-          <span id="quiz-score-pill" class="font-bold text-[#9E472A] bg-[#F6E6DC] px-3 py-1 rounded-full text-xs">得分 Score: 0</span>
+    <!-- ==================== QUIZ VIEW (2-COLUMN STUDIO SPLIT) ==================== -->
+    <section id="view-quiz" class="hidden view-fade space-y-5">
+      <!-- Top Progress & Live Score -->
+      <div class="porcelain-card rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1">
+          <span id="quiz-progress-label" class="font-mono-num text-xs sm:text-sm font-bold text-stone-800 shrink-0">01 / 10</span>
+          <div class="flex-1 h-2 bg-[#EAE2D6] rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#A64B2A] to-[#D4845A] rounded-full transition-all duration-300" style="width: 10%;"></div>
+          </div>
         </div>
-        <div class="h-2.5 bg-stone-300/70 rounded-full overflow-hidden">
-          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#9E472A] to-[#D4845A] rounded-full transition-all duration-300" style="width: 10%;"></div>
+        <div class="flex items-center justify-between sm:justify-end gap-3">
+          <span class="text-xs text-stone-500">当前得分 · Score</span>
+          <span id="quiz-score-pill" class="font-mono-num text-sm font-bold text-[#A64B2A] bg-[#F8EAE2] px-3.5 py-1 rounded-full border border-[#ECCFC0]">0</span>
         </div>
       </div>
 
-      <!-- Mystery Glaze Recipe Card -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/90 shadow-sm">
-        <div class="flex items-start justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-lg font-bold text-stone-900">神秘釉料配方</h2>
-            <p class="text-xs text-stone-500">Mystery Glaze Recipe (Weight %)</p>
-          </div>
-          <button id="hint-toggle-btn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 shrink-0 transition">
-            💡 提示 · Hint
-          </button>
-        </div>
+      <!-- Responsive Split Layout: Recipe Left (Sticky on Desktop) | Questions Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT: Mystery Glaze Recipe Card -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+          <div class="porcelain-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-[#EFE8DC]">
+              <div>
+                <span class="text-[10px] font-mono-num uppercase tracking-widest text-[#A64B2A] font-semibold">Batch Formula · 100%</span>
+                <h2 class="font-serif-editorial text-xl font-bold text-stone-900 lang-zh mt-0.5">神秘釉料配方</h2>
+                <p class="text-xs text-stone-500 lang-en">Mystery Glaze Recipe (Weight %)</p>
+              </div>
+              <button id="hint-toggle-btn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/90 shrink-0 transition">
+                💡 提示 · Hint
+              </button>
+            </div>
 
-        <div id="hint-box" class="hidden bg-amber-50/90 border-l-4 border-amber-500 rounded-r-xl p-3.5 mb-4">
-          <p id="hint-zh" class="text-sm text-amber-950 font-medium"></p>
-          <p id="hint-en" class="text-xs text-amber-800 mt-1"></p>
-        </div>
+            <!-- Collapsible Hint -->
+            <div id="hint-box" class="hidden bg-amber-50/90 border-l-4 border-amber-500 rounded-r-xl p-3.5 mb-4">
+              <p id="hint-zh" class="lang-zh text-xs sm:text-sm text-amber-950 font-medium leading-relaxed"></p>
+              <p id="hint-en" class="lang-en text-xs text-amber-800 mt-1 leading-relaxed"></p>
+            </div>
 
-        <div id="ingredient-list" class="space-y-3.5"></div>
-      </div>
+            <!-- Base Ingredients -->
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-2.5">
+              基础釉料 · Base Glaze
+            </div>
+            <div id="base-ingredient-list" class="space-y-3"></div>
 
-      <!-- 3 Questions Grid -->
-      <div class="space-y-4">
-        <!-- Q1: Firing Range -->
-        <div class="bg-white rounded-2xl p-5 border border-stone-200/90 shadow-sm">
-          <div class="mb-3">
-            <h3 class="text-base font-bold text-stone-900">1. 烧成温度范围是？</h3>
-            <p class="text-xs text-stone-500">Firing Temperature Range?</p>
-          </div>
-          <div id="firing-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
-        </div>
-
-        <!-- Q2: Atmosphere -->
-        <div class="bg-white rounded-2xl p-5 border border-stone-200/90 shadow-sm">
-          <div class="mb-3">
-            <h3 class="text-base font-bold text-stone-900">2. 烧成气氛是？</h3>
-            <p class="text-xs text-stone-500">Kiln Atmosphere?</p>
-          </div>
-          <div id="atmosphere-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
-        </div>
-
-        <!-- Q3: Glaze Color -->
-        <div class="bg-white rounded-2xl p-5 border border-stone-200/90 shadow-sm">
-          <div class="mb-3">
-            <h3 class="text-base font-bold text-stone-900">3. 烧成后的釉色是？</h3>
-            <p class="text-xs text-stone-500">Fired Glaze Color?</p>
-          </div>
-          <div id="color-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-        </div>
-      </div>
-
-      <!-- Submit Button -->
-      <button id="submit-answer-btn" type="button" class="btn-kiln w-full py-4 px-6 rounded-full text-white font-semibold text-base shadow-md disabled:opacity-45 disabled:cursor-not-allowed">
-        提交答案 · Submit Answer
-      </button>
-
-      <!-- Answer Reveal Card -->
-      <div id="answer-reveal" class="hidden bg-white rounded-2xl p-5 sm:p-6 border-2 border-stone-300/90 shadow-md space-y-5">
-        <div id="reveal-banner" class="flex items-center justify-between px-4 py-3 rounded-xl font-bold">
-          <span id="reveal-points" class="text-lg">+3 / 3 分</span>
-          <span id="reveal-status" class="text-sm">全对！Perfect!</span>
-        </div>
-
-        <div>
-          <span id="reveal-code" class="inline-block text-xs font-bold text-[#9E472A] bg-[#F6E6DC] px-2.5 py-1 rounded-md mb-1.5"></span>
-          <h3 id="reveal-name-zh" class="text-xl font-bold text-stone-900"></h3>
-          <p id="reveal-name-en" class="text-sm text-stone-500"></p>
-        </div>
-
-        <!-- Real Photo with Fallback -->
-        <div>
-          <div id="reveal-photo-wrap" class="relative rounded-xl overflow-hidden bg-stone-200 cursor-zoom-in group">
-            <img id="reveal-photo" src="" alt="Fired glaze sample" class="w-full h-56 sm:h-64 object-cover block transition duration-300 group-hover:scale-[1.02]" />
-            <div id="reveal-photo-fallback" class="hidden w-full h-44 flex flex-col items-center justify-center p-4 text-center text-white">
-              <span id="fallback-code" class="text-2xl font-bold drop-shadow"></span>
-              <span class="text-xs mt-1.5 drop-shadow opacity-95">图片加载受限，可点击下方链接查看原图 · Open reference link below to view sample</span>
+            <!-- Additives Section (shown only when recipe has additives) -->
+            <div id="additive-section" class="hidden mt-5 pt-4 border-t border-dashed border-[#E2D9CB]">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-[#A64B2A] mb-2.5">
+                + 外加着色剂 / 添加剂 · Additives
+              </div>
+              <div id="additive-ingredient-list" class="space-y-3"></div>
             </div>
           </div>
-          <p id="photo-zoom-hint" class="text-center text-[11px] text-stone-500 mt-1.5">点击图片放大查看 · Click photo to zoom</p>
-        </div>
+        </aside>
 
-        <!-- 3-Dimension Checklist -->
-        <div id="reveal-checks" class="bg-[#F8F5F0] rounded-xl p-4 space-y-2 text-sm"></div>
-
-        <!-- Chemistry Notes -->
-        <div>
-          <h4 class="text-sm font-bold text-stone-900 mb-1.5">原理解析 · Glaze Chemistry Notes</h4>
-          <p id="reveal-explain-zh" class="text-sm text-stone-800 leading-relaxed mb-1.5"></p>
-          <p id="reveal-explain-en" class="text-xs text-stone-600 leading-relaxed"></p>
-        </div>
-
-        <!-- Reference URL -->
-        <div class="bg-[#F3EFE8] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div id="reveal-ref-source" class="text-[11px] text-stone-500">参考来源 · Verified Source</div>
-            <a id="reveal-ref-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-sky-800 hover:underline break-all"></a>
+        <!-- RIGHT: 3-Part Deduction Panel + Answer Reveal -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Question 1: Firing Temp -->
+          <div class="porcelain-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3.5">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-stone-900 lang-zh">1. 烧成温度范围</h3>
+                <p class="text-xs text-stone-500 lang-en">Firing Temperature Range</p>
+              </div>
+              <span id="status-pill-firing" class="text-[11px] px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-400 font-medium">未选</span>
+            </div>
+            <div id="firing-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="copy-ref-btn" type="button" class="text-xs px-3 py-1.5 rounded-full bg-stone-800 hover:bg-stone-700 text-white font-medium transition">
-              复制链接 · Copy
+
+          <!-- Question 2: Atmosphere -->
+          <div class="porcelain-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3.5">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-stone-900 lang-zh">2. 窑炉烧成气氛</h3>
+                <p class="text-xs text-stone-500 lang-en">Kiln Atmosphere</p>
+              </div>
+              <span id="status-pill-atmo" class="text-[11px] px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-400 font-medium">未选</span>
+            </div>
+            <div id="atmosphere-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- Question 3: Glaze Color -->
+          <div class="porcelain-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3.5">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-stone-900 lang-zh">3. 烧成后的釉色</h3>
+                <p class="text-xs text-stone-500 lang-en">Fired Glaze Color</p>
+              </div>
+              <span id="status-pill-color" class="text-[11px] px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-400 font-medium">未选</span>
+            </div>
+            <div id="color-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Submit Action Bar -->
+          <div id="submit-bar" class="pt-1">
+            <button id="submit-answer-btn" type="button" class="btn-kiln w-full py-4 px-6 rounded-2xl text-white font-semibold text-base disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none">
+              提交推理结果 · Submit Deduction
+            </button>
+          </div>
+
+          <!-- Answer Reveal Card -->
+          <div id="answer-reveal" class="hidden view-fade porcelain-card rounded-2xl p-5 sm:p-6 border-2 border-[#D8CEBF] space-y-5">
+            <div id="reveal-banner" class="flex items-center justify-between px-4 py-3 rounded-xl font-bold">
+              <span id="reveal-points" class="font-mono-num text-lg">+3 / 3</span>
+              <span id="reveal-status" class="text-sm">全对！Perfect!</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span id="reveal-code" class="font-mono-num inline-block text-[11px] font-semibold text-[#A64B2A] bg-[#F8EAE2] px-2.5 py-1 rounded-md mb-1.5"></span>
+                <h3 id="reveal-name-zh" class="font-serif-editorial text-xl sm:text-2xl font-bold text-stone-900 lang-zh"></h3>
+                <p id="reveal-name-en" class="text-sm text-stone-500 lang-en"></p>
+              </div>
+            </div>
+
+            <!-- Real Photo / Tactile Swatch Fallback -->
+            <div>
+              <div id="reveal-photo-wrap" class="relative rounded-2xl overflow-hidden bg-stone-200 cursor-zoom-in group">
+                <img id="reveal-photo" src="" alt="Fired glaze sample" class="w-full h-56 sm:h-64 object-cover block transition duration-500 group-hover:scale-[1.03]" />
+                <div id="reveal-photo-fallback" class="hidden w-full h-44 flex flex-col items-center justify-center p-5 text-center text-white relative overflow-hidden">
+                  <div class="glaze-orb w-12 h-12 rounded-full mb-2.5 border-2 border-white/40" id="fallback-orb"></div>
+                  <span id="fallback-code" class="font-mono-num text-lg font-bold tracking-wider drop-shadow"></span>
+                  <span class="text-xs mt-1 drop-shadow opacity-90 max-w-xs">点击下方原始链接可查看烧成详情 · Open reference link below for full studio notes</span>
+                </div>
+              </div>
+              <p id="photo-zoom-hint" class="text-center text-[11px] text-stone-400 mt-1.5">点击图片放大查看 · Click photo to inspect</p>
+            </div>
+
+            <!-- 3-Dimension Verification Summary -->
+            <div id="reveal-checks" class="bg-[#FAF6F0] border border-[#ECE4D8] rounded-xl p-4 space-y-2 text-sm"></div>
+
+            <!-- Glaze Chemistry Explanation -->
+            <div class="space-y-1.5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-stone-400">原理解析 · Glaze Chemistry Insight</h4>
+              <p id="reveal-explain-zh" class="lang-zh text-sm text-stone-800 leading-relaxed"></p>
+              <p id="reveal-explain-en" class="lang-en text-xs text-stone-600 leading-relaxed"></p>
+            </div>
+
+            <!-- Verified Source Box -->
+            <div class="bg-[#F3EDE3] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div id="reveal-ref-source" class="text-[11px] font-medium text-stone-500">参考来源 · Verified Source</div>
+                <a id="reveal-ref-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-[#2A5D84] hover:underline break-all"></a>
+              </div>
+              <button id="copy-ref-btn" type="button" class="text-xs px-3.5 py-2 rounded-full bg-[#1F1D1B] hover:bg-[#3A3430] text-white font-medium shrink-0 transition">
+                复制链接 · Copy
+              </button>
+            </div>
+
+            <button id="next-question-btn" type="button" class="btn-kiln w-full py-3.5 px-6 rounded-2xl text-white font-semibold text-base">
+              下一题 · Next Recipe →
             </button>
           </div>
         </div>
-
-        <button id="next-question-btn" type="button" class="btn-kiln w-full py-3.5 px-6 rounded-full text-white font-semibold text-base shadow-md">
-          下一题 · Next Recipe →
-        </button>
       </div>
     </section>
 
-    <!-- RESULT VIEW -->
-    <section id="view-result" class="hidden space-y-5">
-      <div class="studio-hero rounded-3xl p-7 text-center text-stone-100 shadow-xl">
+    <!-- ==================== RESULT VIEW ==================== -->
+    <section id="view-result" class="hidden view-fade max-w-3xl mx-auto space-y-6">
+      <div class="studio-hero rounded-[28px] p-8 text-center text-stone-100 shadow-2xl">
         <div id="result-badge" class="text-5xl mb-2">🏺</div>
-        <h2 id="result-rank-zh" class="text-2xl sm:text-3xl font-bold"></h2>
-        <p id="result-rank-en" class="text-amber-200 text-sm font-medium mb-4"></p>
-        <div class="flex items-baseline justify-center gap-1.5 mb-2">
-          <span id="result-score" class="text-5xl sm:text-6xl font-extrabold text-amber-300">0</span>
-          <span id="result-max" class="text-xl text-stone-400">/ 30</span>
+        <h2 id="result-rank-zh" class="font-serif-editorial text-2xl sm:text-3xl font-bold lang-zh"></h2>
+        <p id="result-rank-en" class="text-amber-200 text-sm font-medium mb-5 lang-en"></p>
+
+        <div class="flex items-baseline justify-center gap-2 mb-3">
+          <span id="result-score" class="font-mono-num text-5xl sm:text-6xl font-extrabold text-amber-300">0</span>
+          <span id="result-max" class="font-mono-num text-xl text-stone-400">/ 30</span>
         </div>
-        <span id="result-acc" class="inline-block text-xs bg-white/15 px-3.5 py-1 rounded-full mb-4"></span>
-        <p id="result-desc-zh" class="text-sm text-stone-200"></p>
-        <p id="result-desc-en" class="text-xs text-stone-400 mt-1"></p>
+        <span id="result-acc" class="inline-block font-mono-num text-xs bg-white/15 px-4 py-1.5 rounded-full mb-5"></span>
+
+        <!-- 3-Skill Accuracy Breakdown -->
+        <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto mb-5">
+          <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
+            <div id="stat-firing-acc" class="font-mono-num text-base font-bold text-amber-200">0/10</div>
+            <div class="text-[11px] text-stone-300">温度 · Cone</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
+            <div id="stat-atmo-acc" class="font-mono-num text-base font-bold text-amber-200">0/10</div>
+            <div class="text-[11px] text-stone-300">气氛 · Atmo</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
+            <div id="stat-color-acc" class="font-mono-num text-base font-bold text-amber-200">0/10</div>
+            <div class="text-[11px] text-stone-300">釉色 · Color</div>
+          </div>
+        </div>
+
+        <p id="result-desc-zh" class="lang-zh text-sm text-stone-200 max-w-md mx-auto"></p>
+        <p id="result-desc-en" class="lang-en text-xs text-stone-400 mt-1 max-w-md mx-auto"></p>
       </div>
 
       <div class="grid grid-cols-2 gap-3">
-        <button id="play-again-btn" type="button" class="btn-kiln py-3.5 px-4 rounded-full text-white font-semibold text-sm sm:text-base shadow-md">
+        <button id="play-again-btn" type="button" class="btn-kiln py-3.5 px-5 rounded-full text-white font-semibold text-sm sm:text-base">
           再来一局 · Play Again
         </button>
-        <button id="result-home-btn" type="button" class="py-3.5 px-4 rounded-full bg-[#EFE9DF] hover:bg-[#E6DDD0] text-stone-800 font-semibold text-sm sm:text-base border border-stone-300 transition">
+        <button id="result-home-btn" type="button" class="py-3.5 px-5 rounded-full bg-[#EFE9DF] hover:bg-[#E5DCCE] text-stone-800 font-semibold text-sm sm:text-base border border-[#DDD3C4] transition">
           返回首页 · Home
         </button>
       </div>
 
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/90 shadow-sm">
-        <div class="flex items-baseline gap-2 mb-4">
-          <h3 class="text-base font-bold text-stone-900">本轮配方回顾</h3>
-          <span class="text-xs text-stone-500">Answer Key &amp; References</span>
+      <div class="porcelain-card rounded-2xl p-5 sm:p-6">
+        <div class="flex items-baseline gap-2 mb-4 pb-3 border-b border-[#EFE8DC]">
+          <h3 class="font-serif-editorial text-lg font-bold text-stone-900 lang-zh">本轮配方回顾</h3>
+          <span class="text-xs text-stone-500 lang-en">Answer Key &amp; Verified Links</span>
         </div>
-        <div id="result-history-list" class="divide-y divide-stone-200/80"></div>
+        <div id="result-history-list" class="divide-y divide-[#EFE8DC]"></div>
       </div>
     </section>
   </main>
 
   <!-- Photo Zoom Lightbox Modal -->
   <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="relative max-w-2xl w-full bg-stone-900 rounded-2xl overflow-hidden shadow-2xl border border-stone-700">
-      <button id="close-photo-modal" type="button" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white text-lg flex items-center justify-center">
+    <div class="relative max-w-2xl w-full bg-[#1F1D1B] rounded-2xl overflow-hidden shadow-2xl border border-stone-700">
+      <button id="close-photo-modal" type="button" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white text-base flex items-center justify-center">
         ✕
       </button>
       <img id="modal-photo-img" src="" alt="Enlarged glaze photo" class="w-full max-h-[75vh] object-contain bg-black" />
@@ -340,48 +485,48 @@
 
   <!-- Free Hosting Guide Modal -->
   <div id="deploy-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 max-h-[85vh] overflow-y-auto">
+    <div class="porcelain-card rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h3 class="text-lg font-bold text-stone-900">🚀 免费发布为公开网页</h3>
+          <h3 class="font-serif-editorial text-lg font-bold text-stone-900">🚀 免费发布为公开网页</h3>
           <p class="text-xs text-stone-500">Deploy Free in 60 Seconds (Zero Cost)</p>
         </div>
         <button id="close-deploy-modal" type="button" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center">✕</button>
       </div>
       <div class="space-y-3.5 text-sm text-stone-700">
         <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80">
-          <div class="font-bold text-amber-950 mb-1">方法 1：Netlify Drop（最快，无需 Git）</div>
+          <div class="font-bold text-amber-950 mb-1">推荐：GitHub Pages（最适合持续扩充到 50 题）</div>
           <p class="text-xs text-amber-900 leading-relaxed">
-            将本文件下载并重命名为 <code class="px-1 bg-white rounded">index.html</code>，放进一个空文件夹，然后直接拖到
-            <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" class="underline font-semibold">app.netlify.com/drop</a>，10 秒即得永久免费 HTTPS 网址！
+            将本文件重命名为 <code class="px-1 bg-white rounded">index.html</code> 推送到 GitHub 公开仓库，打开 <strong>Settings → Pages</strong>，选择 <code class="px-1 bg-white rounded">main / root</code> 保存即可免费上线。
           </p>
         </div>
-        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-          <div class="font-bold text-stone-900 mb-1">方法 2：GitHub Pages（最适合持续扩充到 50 题）</div>
+        <div class="p-3.5 rounded-xl bg-[#FAF6F0] border border-[#E6DDD0]">
+          <div class="font-bold text-stone-900 mb-1">备选 1：Netlify Drop（10 秒拖拽上线）</div>
           <p class="text-xs text-stone-600 leading-relaxed">
-            新建公开仓库 → 上传本文件并命名为 <code class="px-1 bg-white rounded border">index.html</code> → 打开 <strong>Settings → Pages</strong>，选择 <code class="px-1 bg-white rounded border">main / root</code> 保存，即可获得 <code class="px-1 bg-white rounded border">https://你的用户名.github.io/仓库名/</code>。
+            把包含 <code class="px-1 bg-white rounded border">index.html</code> 的文件夹直接拖到
+            <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-[#A64B2A]">app.netlify.com/drop</a> 即可获得永久免费 HTTPS 网址。
           </p>
         </div>
-        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-          <div class="font-bold text-stone-900 mb-1">方法 3：Cloudflare Pages（全球 CDN 极速）</div>
+        <div class="p-3.5 rounded-xl bg-[#FAF6F0] border border-[#E6DDD0]">
+          <div class="font-bold text-stone-900 mb-1">备选 2：Cloudflare Pages（全球 CDN 极速）</div>
           <p class="text-xs text-stone-600 leading-relaxed">
-            登录 Cloudflare Dashboard → <strong>Workers &amp; Pages → Direct Upload</strong>，拖入包含 <code class="px-1 bg-white rounded border">index.html</code> 的文件夹即可免费上线。
+            登录 Cloudflare Dashboard → <strong>Workers &amp; Pages → Direct Upload</strong>，拖入文件夹即可免费托管。
           </p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#1F1D1B] text-amber-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl border border-stone-700"></div>
 
   <script>
     /**
      * ============================================================================
-     * GLAZE RECIPE QUESTION BANK (10 VERIFIED RECIPES · EXPANDABLE TO 50+)
+     * GLAZE RECIPE QUESTION BANK (10 UNIVERSAL MINERAL RECIPES · EXPANDABLE TO 50+)
      * ============================================================================
-     * All 10 recipes below are verified from Digitalfire (https://digitalfire.com).
-     * To expand to 50 questions, simply append objects to GLAZE_QUESTIONS below!
+     * Every recipe uses standard universal ceramic raw materials (no proprietary
+     * regional slips) and is verified from Glazy, Ceramic Arts Network, or Digitalfire.
      */
     const FIRING_OPTIONS = [
       { id: 'high', zh: '高温釉 (Cone 9–10)', en: 'High-Fire (~1280–1305°C)' },
@@ -487,7 +632,8 @@
         explanationEn: 'High alumina from 28% kaolin and refractory MgO/CaO from 19% dolomite require Cone 10R firing. Without colorants, the magnesia-rich melt cools into a buttery, silky matte white/cream surface.',
         explanationZh: '高达 28% 的高岭土与 19% 的白云石决定了它需要 Cone 10 高温还原烧成；未加着色剂时，镁质微晶析出形成温润丝滑的哑光白/米白釉面。',
         imageUrl: 'https://s3-us-west-2.amazonaws.com/reference/images/pictures/cecvywoxyl.jpg',
-        referenceUrl: 'https://digitalfire.com/recipe/g2571a'
+        referenceUrl: 'https://digitalfire.com/recipe/g2571a',
+        sourceName: 'Digitalfire'
       },
       {
         id: 'q04',
@@ -514,7 +660,8 @@
         explanationEn: '27% Gerstley Borate brings the melting temperature down to Cone 5–6 oxidation. Rutile triggers titanium crystallization and phase separation, making the cobalt and iron "float" into variegated blue rivulets.',
         explanationZh: '27% 格斯特利硼酸盐提供充足硼助熔剂，使其在 Cone 5–6 氧化焰成熟；金红石与氧化钴、氧化铁协同发生分相与微晶析出，形成流动感极强的窑变浮蓝。',
         imageUrl: 'https://s3-us-west-2.amazonaws.com/reference/images/pictures/tocgemaboj.jpg',
-        referenceUrl: 'https://digitalfire.com/recipe/g2826r'
+        referenceUrl: 'https://digitalfire.com/recipe/g2826r',
+        sourceName: 'Digitalfire'
       },
       {
         id: 'q05',
@@ -541,7 +688,8 @@
         explanationEn: 'High boron (31.7% Gerstley Borate) melts this glaze cleanly at Cone 5–6 oxidation. The 15% red iron oxide oversaturates the fluid magnesium-bearing melt, precipitating red hematite/iron-silicate crystals on cooling.',
         explanationZh: '高硼配方适合中温 Cone 5–6 氧化烧成；15% 过饱和氧化铁在含镁的流动釉熔体冷却时析出铁红结晶网，呈现浓烈的铁红/柿红色。',
         imageUrl: 'https://s3-us-west-2.amazonaws.com/reference/images/glossary/zanpipecum.jpg',
-        referenceUrl: 'https://digitalfire.com/recipe/g2826x'
+        referenceUrl: 'https://digitalfire.com/recipe/g2826x',
+        sourceName: 'Digitalfire'
       },
       {
         id: 'q06',
@@ -619,7 +767,8 @@
         explanationEn: 'Frit 3124 supplies boron to mature at Cone 6 oxidation, while 23.5% dolomite supplies high MgO for a durable, silky magnesia matte white/cream surface that resists cutlery marking.',
         explanationZh: '17.4% 的 3124 熔块让配方在 Cone 6 氧化焰成熟，而高比例白云石（23.5%）和高岭土形成细腻耐磨的镁质丝滑哑光白釉面。',
         imageUrl: 'https://s3-us-west-2.amazonaws.com/reference/images/pictures/bavruhucad.jpg',
-        referenceUrl: 'https://digitalfire.com/recipe/g2934'
+        referenceUrl: 'https://digitalfire.com/recipe/g2934',
+        sourceName: 'Digitalfire'
       },
       {
         id: 'q09',
@@ -643,7 +792,8 @@
         explanationEn: 'An 85% frit load is the unmistakable signature of a low-fire (Cone 06–04) oxidation glaze. Blending three boron/alkali frits with 15% ball clay creates a crystal-clear glossy transparent glaze for earthenware.',
         explanationZh: '高达 85% 的熔块比例是低温釉（Cone 06–04）最鲜明的特征；三种熔块协同调节热膨胀，在氧化焰下烧出晶莹剔透的低温亮光透明釉。',
         imageUrl: 'https://s3-us-west-2.amazonaws.com/reference/images/pictures/vesvygunij.jpg',
-        referenceUrl: 'https://digitalfire.com/recipe/g1916q'
+        referenceUrl: 'https://digitalfire.com/recipe/g1916q',
+        sourceName: 'Digitalfire'
       },
       {
         id: 'q10',
@@ -667,13 +817,18 @@
         explanationEn: 'With 86.8% high-boron frits and very low clay/silica, this recipe melts completely at Cone 06–04 oxidation. The pre-melted frits minimize gas bubbles, yielding an ultra-clear glossy glaze ideal over underglazes.',
         explanationZh: '86.8% 的高硼预熔熔块让它在低温 Cone 06–04 氧化焰即可充分熔融，且产气量极低，烧成几乎无微气泡的超透亮光釉。',
         imageUrl: 'https://s3-us-west-2.amazonaws.com/reference/images/pictures/drkaany8vb.jpg',
-        referenceUrl: 'https://digitalfire.com/recipe/g3879'
+        referenceUrl: 'https://digitalfire.com/recipe/g3879',
+        sourceName: 'Digitalfire'
       }
     ];
 
     // ===================== STATE & AUDIO =====================
+    const LANG_CYCLE = ['both', 'zh', 'en'];
+    const LANG_LABELS = { both: '中/EN', zh: '仅中文', en: 'EN Only' };
+
     const state = {
       view: 'home',
+      langMode: 'both',
       roundCount: Math.min(10, GLAZE_QUESTIONS.length),
       questions: [],
       currentIndex: 0,
@@ -722,12 +877,12 @@
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, now + idx * 0.08);
           gain.gain.setValueAtTime(0.001, now + idx * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.08 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.28);
+          gain.gain.exponentialRampToValueAtTime(0.075, now + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.3);
           osc.connect(gain);
           gain.connect(state.audioCtx.destination);
           osc.start(now + idx * 0.08);
-          osc.stop(now + idx * 0.08 + 0.3);
+          osc.stop(now + idx * 0.08 + 0.32);
         });
       } catch (e) {}
     }
@@ -779,17 +934,9 @@
       document.body.removeChild(ta);
     }
 
-    function getFiringObj(id) {
-      return FIRING_OPTIONS.find((o) => o.id === id) || { zh: id, en: id };
-    }
-
-    function getAtmoObj(id) {
-      return ATMOSPHERE_OPTIONS.find((o) => o.id === id) || { zh: id, en: id };
-    }
-
-    function getColorObj(id) {
-      return COLOR_CATALOG[id] || { zh: id, en: id, swatch: '#ccc' };
-    }
+    function getFiringObj(id) { return FIRING_OPTIONS.find((o) => o.id === id) || { zh: id, en: id }; }
+    function getAtmoObj(id) { return ATMOSPHERE_OPTIONS.find((o) => o.id === id) || { zh: id, en: id }; }
+    function getColorObj(id) { return COLOR_CATALOG[id] || { zh: id, en: id, swatch: '#ccc' }; }
 
     function getRank(score, maxScore) {
       const pct = maxScore > 0 ? score / maxScore : 0;
@@ -812,7 +959,7 @@
     function renderHome() {
       document.getElementById('home-bank-size').textContent = String(GLAZE_QUESTIONS.length);
       document.getElementById('home-best-score').textContent = `${state.bestScore} / ${state.bestTotal}`;
-      document.getElementById('start-quiz-btn').textContent = `开始挑战 (${state.roundCount} 题) · Start Quiz`;
+      document.getElementById('start-quiz-btn').querySelector('span').textContent = `开始挑战 (${state.roundCount} 题) · Start Quiz`;
       if (GLAZE_QUESTIONS.length > 10) {
         document.getElementById('round-selector-card').classList.remove('hidden');
         document.getElementById('mode-all-btn').textContent = `全部 ${GLAZE_QUESTIONS.length} 题 · All`;
@@ -832,6 +979,25 @@
       setView('quiz');
     }
 
+    function renderIngredientRow(ing, maxAmt) {
+      const pctWidth = Math.max(8, Math.round((ing.amount / maxAmt) * 100));
+      const barColor = ing.isAdditive ? 'bg-gradient-to-r from-[#A64B2A] to-[#D47A53]' : 'bg-gradient-to-r from-[#5A7A67] to-[#7D9B89]';
+      return `
+        <div>
+          <div class="flex items-baseline justify-between gap-2 mb-1">
+            <div class="min-w-0">
+              <span class="lang-zh text-sm font-semibold text-stone-900">${ing.nameZh}</span>
+              <div class="lang-en text-xs text-stone-500">${ing.nameEn}</div>
+            </div>
+            <span class="font-mono-num text-sm font-semibold text-stone-800 shrink-0">${ing.amount.toFixed(1)}%</span>
+          </div>
+          <div class="h-1.5 bg-[#EFE8DC] rounded-full overflow-hidden">
+            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pctWidth}%;"></div>
+          </div>
+        </div>
+      `;
+    }
+
     function loadQuestion(idx) {
       state.currentIndex = idx;
       state.selectedFiring = '';
@@ -842,8 +1008,10 @@
 
       const q = state.questions[idx];
       const total = state.questions.length;
-      document.getElementById('quiz-progress-label').textContent = `第 ${idx + 1} / ${total} 题 · Q${idx + 1}/${total}`;
-      document.getElementById('quiz-score-pill').textContent = `得分 Score: ${state.score}`;
+      const padded = String(idx + 1).padStart(2, '0');
+      const paddedTotal = String(total).padStart(2, '0');
+      document.getElementById('quiz-progress-label').textContent = `${padded} / ${paddedTotal}`;
+      document.getElementById('quiz-score-pill').textContent = String(state.score);
       document.getElementById('quiz-progress-bar').style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
 
       // Hint
@@ -852,35 +1020,41 @@
       document.getElementById('hint-zh').textContent = q.hintZh;
       document.getElementById('hint-en').textContent = q.hintEn;
 
-      // Ingredients
-      const maxAmt = Math.max(...q.ingredients.map((i) => i.amount));
-      const ingEl = document.getElementById('ingredient-list');
-      ingEl.innerHTML = q.ingredients.map((ing) => {
-        const pctWidth = Math.max(10, Math.round((ing.amount / maxAmt) * 100));
-        const badge = ing.isAdditive ? `<span class="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#FBE9E1] text-[#9E472A]">+外加 Add</span>` : '';
-        const barColor = ing.isAdditive ? 'bg-[#C4683D]' : 'bg-[#6D7F72]';
-        return `
-          <div>
-            <div class="flex items-baseline justify-between gap-2 mb-1">
-              <div>
-                <span class="text-sm font-semibold text-stone-900">${ing.nameZh}</span>${badge}
-                <div class="text-xs text-stone-500">${ing.nameEn}</div>
-              </div>
-              <span class="text-sm font-bold tabular-nums text-stone-800">${ing.amount.toFixed(1)}%</span>
-            </div>
-            <div class="h-2 bg-[#F0EAE1] rounded-full overflow-hidden">
-              <div class="h-full ${barColor} rounded-full" style="width: ${pctWidth}%;"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      // Split Base vs Additives cleanly
+      const baseIngs = q.ingredients.filter((i) => !i.isAdditive);
+      const addIngs = q.ingredients.filter((i) => i.isAdditive);
+      const maxBase = Math.max(...baseIngs.map((i) => i.amount), 1);
+      const maxAdd = addIngs.length ? Math.max(...addIngs.map((i) => i.amount), 1) : 1;
+
+      document.getElementById('base-ingredient-list').innerHTML = baseIngs.map((i) => renderIngredientRow(i, maxBase)).join('');
+      const addSection = document.getElementById('additive-section');
+      if (addIngs.length > 0) {
+        addSection.classList.remove('hidden');
+        document.getElementById('additive-ingredient-list').innerHTML = addIngs.map((i) => renderIngredientRow(i, maxAdd)).join('');
+      } else {
+        addSection.classList.add('hidden');
+      }
 
       renderOptions();
 
-      const submitBtn = document.getElementById('submit-answer-btn');
-      submitBtn.classList.remove('hidden');
-      submitBtn.disabled = true;
+      document.getElementById('submit-bar').classList.remove('hidden');
       document.getElementById('answer-reveal').classList.add('hidden');
+    }
+
+    function updateStatusPill(elId, isSelected, isSubmitted, isCorrect) {
+      const el = document.getElementById(elId);
+      if (isSubmitted) {
+        el.textContent = isCorrect ? '✓ 正确' : '✗ 待回顾';
+        el.className = isCorrect
+          ? 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200'
+          : 'text-[11px] px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 font-semibold border border-rose-200';
+      } else if (isSelected) {
+        el.textContent = '✓ 已选';
+        el.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-[#F8EAE2] text-[#A64B2A] font-semibold';
+      } else {
+        el.textContent = '未选';
+        el.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-400 font-medium';
+      }
     }
 
     function renderOptions() {
@@ -889,51 +1063,56 @@
 
       // Firing
       document.getElementById('firing-options').innerHTML = FIRING_OPTIONS.map((opt) => {
-        let cls = `opt-card ${lockedClass} text-left rounded-xl p-3 border-2 border-stone-200 bg-[#FAF7F2]`;
+        let cls = `opt-card ${lockedClass} text-left rounded-xl p-3.5`;
         if (state.selectedFiring === opt.id) cls += ' selected';
         if (state.submitted && opt.id === q.firing) cls += ' correct';
         else if (state.submitted && state.selectedFiring === opt.id && opt.id !== q.firing) cls += ' wrong';
         return `
           <button type="button" data-group="firing" data-id="${opt.id}" class="${cls}">
-            <div class="text-sm font-semibold text-stone-900">${opt.zh}</div>
-            <div class="text-[11px] text-stone-500 mt-0.5">${opt.en}</div>
+            <div class="lang-zh text-sm font-semibold text-stone-900">${opt.zh}</div>
+            <div class="lang-en text-[11px] text-stone-500 mt-0.5">${opt.en}</div>
           </button>
         `;
       }).join('');
 
       // Atmosphere
       document.getElementById('atmosphere-options').innerHTML = ATMOSPHERE_OPTIONS.map((opt) => {
-        let cls = `opt-card ${lockedClass} text-left rounded-xl p-3 border-2 border-stone-200 bg-[#FAF7F2]`;
+        let cls = `opt-card ${lockedClass} text-left rounded-xl p-3.5`;
         if (state.selectedAtmosphere === opt.id) cls += ' selected';
         if (state.submitted && opt.id === q.atmosphere) cls += ' correct';
         else if (state.submitted && state.selectedAtmosphere === opt.id && opt.id !== q.atmosphere) cls += ' wrong';
         return `
           <button type="button" data-group="atmosphere" data-id="${opt.id}" class="${cls}">
-            <div class="text-sm font-semibold text-stone-900">${opt.zh}</div>
-            <div class="text-[11px] text-stone-500 mt-0.5">${opt.en}</div>
+            <div class="lang-zh text-sm font-semibold text-stone-900">${opt.zh}</div>
+            <div class="lang-en text-[11px] text-stone-500 mt-0.5">${opt.en}</div>
           </button>
         `;
       }).join('');
 
       // Color
       document.getElementById('color-options').innerHTML = q.colorOptions.map((opt) => {
-        let cls = `opt-card ${lockedClass} flex items-center gap-3 text-left rounded-xl p-3 border-2 border-stone-200 bg-[#FAF7F2]`;
+        let cls = `opt-card ${lockedClass} flex items-center gap-3 text-left rounded-xl p-3.5`;
         if (state.selectedColor === opt.id) cls += ' selected';
         if (state.submitted && opt.id === q.colorId) cls += ' correct';
         else if (state.submitted && state.selectedColor === opt.id && opt.id !== q.colorId) cls += ' wrong';
         return `
           <button type="button" data-group="color" data-id="${opt.id}" class="${cls}">
-            <span class="w-8 h-8 rounded-full border border-black/15 shrink-0" style="background-color: ${opt.swatch};"></span>
-            <div>
-              <div class="text-sm font-semibold text-stone-900">${opt.zh}</div>
-              <div class="text-[11px] text-stone-500">${opt.en}</div>
+            <span class="glaze-orb w-8 h-8 rounded-full shrink-0 border border-black/10" style="background-color: ${opt.swatch};"></span>
+            <div class="min-w-0">
+              <div class="lang-zh text-sm font-semibold text-stone-900 truncate">${opt.zh}</div>
+              <div class="lang-en text-[11px] text-stone-500 truncate">${opt.en}</div>
             </div>
           </button>
         `;
       }).join('');
 
+      updateStatusPill('status-pill-firing', !!state.selectedFiring, state.submitted, state.selectedFiring === q.firing);
+      updateStatusPill('status-pill-atmo', !!state.selectedAtmosphere, state.submitted, state.selectedAtmosphere === q.atmosphere);
+      updateStatusPill('status-pill-color', !!state.selectedColor, state.submitted, state.selectedColor === q.colorId);
+
+      const ready = !!(state.selectedFiring && state.selectedAtmosphere && state.selectedColor);
       const submitBtn = document.getElementById('submit-answer-btn');
-      submitBtn.disabled = !(state.selectedFiring && state.selectedAtmosphere && state.selectedColor);
+      submitBtn.disabled = !ready;
     }
 
     function handleOptionClick(e) {
@@ -963,7 +1142,7 @@
 
       state.submitted = true;
       state.score += gained;
-      document.getElementById('quiz-score-pill').textContent = `得分 Score: ${state.score}`;
+      document.getElementById('quiz-score-pill').textContent = String(state.score);
 
       playChime(gained === 3 ? 'perfect' : (gained >= 1 ? 'partial' : 'miss'));
       renderOptions();
@@ -989,28 +1168,27 @@
         cColor
       });
 
-      // Populate Reveal Card
       const banner = document.getElementById('reveal-banner');
       banner.className = 'flex items-center justify-between px-4 py-3 rounded-xl font-bold ' + (
         gained === 3 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' :
         gained >= 1 ? 'bg-amber-50 text-amber-900 border border-amber-200' :
         'bg-rose-50 text-rose-800 border border-rose-200'
       );
-      document.getElementById('reveal-points').textContent = `+${gained} / 3 分`;
+      document.getElementById('reveal-points').textContent = `+${gained} / 3`;
       document.getElementById('reveal-status').textContent = gained === 3 ? '全对！Perfect!' : (gained >= 1 ? '部分答对 · Partial Match' : '再接再厉 · Keep Going');
 
       document.getElementById('reveal-code').textContent = `${q.code} · ${q.coneLabel}`;
       document.getElementById('reveal-name-zh').textContent = q.nameZh;
       document.getElementById('reveal-name-en').textContent = q.nameEn;
 
-      // Photo setup with error fallback
       const img = document.getElementById('reveal-photo');
       const fallback = document.getElementById('reveal-photo-fallback');
       const zoomHint = document.getElementById('photo-zoom-hint');
       img.classList.remove('hidden');
       fallback.classList.add('hidden');
       zoomHint.classList.remove('hidden');
-      fallback.style.backgroundColor = q.colorSwatch;
+      fallback.style.background = `linear-gradient(135deg, ${q.colorSwatch} 0%, #2C2A29 140%)`;
+      document.getElementById('fallback-orb').style.backgroundColor = q.colorSwatch;
       document.getElementById('fallback-code').textContent = q.code;
       img.onerror = () => {
         img.classList.add('hidden');
@@ -1026,9 +1204,9 @@
       }
 
       document.getElementById('reveal-checks').innerHTML = `
-        <div class="flex items-start gap-2"><span>${firingOk ? '✅' : '❌'}</span><span><strong>温度 Firing：</strong>${cFiring.zh} / ${cFiring.en}</span></div>
-        <div class="flex items-start gap-2"><span>${atmoOk ? '✅' : '❌'}</span><span><strong>气氛 Atmosphere：</strong>${cAtmo.zh} / ${cAtmo.en}</span></div>
-        <div class="flex items-start gap-2"><span>${colorOk ? '✅' : '❌'}</span><span><strong>釉色 Color：</strong>${cColor.zh} / ${cColor.en}</span></div>
+        <div class="flex items-start gap-2"><span>${firingOk ? '✅' : '❌'}</span><span><strong>温度 Firing：</strong><span class="lang-zh">${cFiring.zh}</span> <span class="lang-en text-stone-500">${cFiring.en}</span></span></div>
+        <div class="flex items-start gap-2"><span>${atmoOk ? '✅' : '❌'}</span><span><strong>气氛 Atmosphere：</strong><span class="lang-zh">${cAtmo.zh}</span> <span class="lang-en text-stone-500">${cAtmo.en}</span></span></div>
+        <div class="flex items-start gap-2"><span>${colorOk ? '✅' : '❌'}</span><span><strong>釉色 Color：</strong><span class="lang-zh">${cColor.zh}</span> <span class="lang-en text-stone-500">${cColor.en}</span></span></div>
       `;
 
       document.getElementById('reveal-explain-zh').textContent = q.explanationZh;
@@ -1042,10 +1220,10 @@
       document.getElementById('next-question-btn').textContent =
         state.currentIndex + 1 === state.questions.length ? '查看最终成绩 · View Results' : '下一题 · Next Recipe →';
 
-      document.getElementById('submit-answer-btn').classList.add('hidden');
+      document.getElementById('submit-bar').classList.add('hidden');
       const revealCard = document.getElementById('answer-reveal');
       revealCard.classList.remove('hidden');
-      revealCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      revealCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function nextQuestion() {
@@ -1058,10 +1236,15 @@
     }
 
     function showResults() {
-      const maxScore = state.questions.length * 3;
+      const totalQ = state.questions.length;
+      const maxScore = totalQ * 3;
       saveBestScore(state.score, maxScore);
       const acc = maxScore > 0 ? Math.round((state.score / maxScore) * 100) : 0;
       const rank = getRank(state.score, maxScore);
+
+      const firingHits = state.history.filter((h) => h.firingOk).length;
+      const atmoHits = state.history.filter((h) => h.atmoOk).length;
+      const colorHits = state.history.filter((h) => h.colorOk).length;
 
       document.getElementById('result-badge').textContent = rank.badge;
       document.getElementById('result-rank-zh').textContent = rank.zh;
@@ -1069,18 +1252,23 @@
       document.getElementById('result-score').textContent = String(state.score);
       document.getElementById('result-max').textContent = `/ ${maxScore}`;
       document.getElementById('result-acc').textContent = `准确率 Accuracy · ${acc}%`;
+      document.getElementById('stat-firing-acc').textContent = `${firingHits}/${totalQ}`;
+      document.getElementById('stat-atmo-acc').textContent = `${atmoHits}/${totalQ}`;
+      document.getElementById('stat-color-acc').textContent = `${colorHits}/${totalQ}`;
       document.getElementById('result-desc-zh').textContent = rank.descZh;
       document.getElementById('result-desc-en').textContent = rank.descEn;
 
       document.getElementById('result-history-list').innerHTML = state.history.map((item) => `
         <div class="py-4 first:pt-0 last:pb-0">
           <div class="flex items-center gap-3 mb-2">
-            <span class="w-7 h-7 rounded-full border border-black/15 shrink-0" style="background-color: ${item.colorSwatch};"></span>
+            <span class="glaze-orb w-8 h-8 rounded-full shrink-0 border border-black/10" style="background-color: ${item.colorSwatch};"></span>
             <div class="min-w-0 flex-1">
-              <div class="text-sm font-semibold text-stone-900">#${item.index} ${item.code} · ${item.nameZh}</div>
-              <div class="text-xs text-stone-500">${item.nameEn} (${item.coneLabel})</div>
+              <div class="text-sm font-semibold text-stone-900">
+                <span class="font-mono-num text-[#A64B2A] mr-1">#${item.index}</span>${item.code} · <span class="lang-zh">${item.nameZh}</span>
+              </div>
+              <div class="lang-en text-xs text-stone-500">${item.nameEn} (${item.coneLabel})</div>
             </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${item.gained === 3 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">${item.gained}/3</span>
+            <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full ${item.gained === 3 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">${item.gained}/3</span>
           </div>
           <div class="flex flex-wrap gap-1.5 mb-2 text-[11px]">
             <span class="px-2 py-0.5 rounded ${item.firingOk ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}">${item.firingOk ? '✓' : '✗'} ${item.cFiring.zh}</span>
@@ -1088,8 +1276,8 @@
             <span class="px-2 py-0.5 rounded ${item.colorOk ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}">${item.colorOk ? '✓' : '✗'} ${item.cColor.zh}</span>
           </div>
           <div class="flex items-center justify-between gap-2 text-xs">
-            <a href="${item.referenceUrl}" target="_blank" rel="noopener noreferrer" class="text-sky-800 hover:underline truncate">${item.referenceUrl}</a>
-            <button type="button" data-copy-url="${item.referenceUrl}" class="text-[#9E472A] font-semibold shrink-0 hover:underline">复制 Copy</button>
+            <a href="${item.referenceUrl}" target="_blank" rel="noopener noreferrer" class="text-[#2A5D84] hover:underline truncate">${item.referenceUrl}</a>
+            <button type="button" data-copy-url="${item.referenceUrl}" class="text-[#A64B2A] font-semibold shrink-0 hover:underline">复制 Copy</button>
           </div>
         </div>
       `).join('');
@@ -1109,11 +1297,12 @@
     document.getElementById('atmosphere-options').addEventListener('click', handleOptionClick);
     document.getElementById('color-options').addEventListener('click', handleOptionClick);
 
-    document.getElementById('hint-toggle-btn').addEventListener('click', () => {
+    function toggleHint() {
       state.showHint = !state.showHint;
       document.getElementById('hint-box').classList.toggle('hidden', !state.showHint);
       document.getElementById('hint-toggle-btn').textContent = state.showHint ? '隐藏提示 · Hide' : '💡 提示 · Hint';
-    });
+    }
+    document.getElementById('hint-toggle-btn').addEventListener('click', toggleHint);
 
     document.getElementById('copy-ref-btn').addEventListener('click', () => {
       const q = state.questions[state.currentIndex];
@@ -1125,9 +1314,16 @@
       if (btn) copyText(btn.dataset.copyUrl);
     });
 
+    document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+      const idx = LANG_CYCLE.indexOf(state.langMode);
+      state.langMode = LANG_CYCLE[(idx + 1) % LANG_CYCLE.length];
+      document.body.setAttribute('data-lang', state.langMode);
+      document.getElementById('lang-toggle-btn').textContent = LANG_LABELS[state.langMode];
+    });
+
     document.getElementById('sound-toggle-btn').addEventListener('click', () => {
       state.soundEnabled = !state.soundEnabled;
-      document.getElementById('sound-toggle-btn').textContent = state.soundEnabled ? '🔊 音效 ON' : '🔇 静音 OFF';
+      document.getElementById('sound-toggle-btn').textContent = state.soundEnabled ? '🔊' : '🔇';
     });
 
     document.getElementById('mode-10-btn').addEventListener('click', () => {
@@ -1169,6 +1365,25 @@
     });
     document.getElementById('deploy-modal').addEventListener('click', (e) => {
       if (e.target.id === 'deploy-modal') document.getElementById('deploy-modal').classList.add('hidden');
+    });
+
+    // Keyboard shortcuts (H = Hint, Enter = Submit/Next, Esc = Close modals)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('photo-modal').classList.add('hidden');
+        document.getElementById('deploy-modal').classList.add('hidden');
+        return;
+      }
+      if (state.view !== 'quiz') return;
+      if (e.key.toLowerCase() === 'h') {
+        toggleHint();
+      } else if (e.key === 'Enter') {
+        if (!state.submitted && state.selectedFiring && state.selectedAtmosphere && state.selectedColor) {
+          submitAnswer();
+        } else if (state.submitted) {
+          nextQuestion();
+        }
+      }
     });
 
     // Init
