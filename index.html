@@ -382,17 +382,24 @@
               </div>
             </div>
 
-            <!-- Real Photo / Tactile Swatch Fallback -->
+            <!-- Real Glazy Fired Test-Tile Photo -->
             <div>
-              <div id="reveal-photo-wrap" class="relative rounded-2xl overflow-hidden bg-stone-200 cursor-zoom-in group">
-                <img id="reveal-photo" src="" alt="Fired glaze sample" class="w-full h-56 sm:h-64 object-cover block transition duration-500 group-hover:scale-[1.03]" />
-                <div id="reveal-photo-fallback" class="hidden w-full h-44 flex flex-col items-center justify-center p-5 text-center text-white relative overflow-hidden">
+              <div id="reveal-photo-wrap" class="relative rounded-2xl overflow-hidden bg-stone-900/5 border border-[#E2D9CB] cursor-zoom-in group">
+                <img id="reveal-photo" src="" referrerpolicy="no-referrer" alt="Real fired Glazy test tile" class="w-full h-64 sm:h-72 object-cover block transition duration-500 group-hover:scale-[1.03]" />
+                <span id="reveal-photo-badge" class="absolute top-3 left-3 inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-stone-950/75 text-amber-100 backdrop-blur-sm border border-white/15">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span>Glazy 实拍试片 · Real Test Tile</span>
+                </span>
+                <span id="reveal-zoom-pill" class="absolute bottom-3 right-3 text-[11px] font-medium px-2.5 py-1 rounded-full bg-stone-950/70 text-white/95 backdrop-blur-sm border border-white/15">
+                  🔍 放大 · Zoom
+                </span>
+                <div id="reveal-photo-fallback" class="hidden w-full h-48 flex flex-col items-center justify-center p-5 text-center text-white relative overflow-hidden">
                   <div class="glaze-orb w-12 h-12 rounded-full mb-2.5 border-2 border-white/40" id="fallback-orb"></div>
                   <span id="fallback-code" class="font-mono-num text-lg font-bold tracking-wider drop-shadow"></span>
-                  <span class="text-xs mt-1 drop-shadow opacity-90 max-w-xs">点击下方原始链接可查看烧成详情 · Open reference link below for full studio notes</span>
+                  <span class="text-xs mt-1 drop-shadow opacity-90 max-w-xs">试片加载失败，请点击下方 Glazy 原页查看实拍图 · Photo unavailable offline — open Glazy link below</span>
                 </div>
               </div>
-              <p id="photo-zoom-hint" class="text-center text-[11px] text-stone-400 mt-1.5">点击图片放大查看 · Click photo to inspect</p>
+              <p id="photo-zoom-hint" class="text-center text-[11px] text-stone-500 mt-1.5">点击实拍试片可全屏放大对比细节 · Click test tile to inspect full-size</p>
             </div>
 
             <!-- 3-Dimension Verification Summary -->
@@ -405,15 +412,20 @@
               <p id="reveal-explain-en" class="lang-en text-xs text-stone-600 leading-relaxed"></p>
             </div>
 
-            <!-- Verified Source Box -->
-            <div class="bg-[#F3EDE3] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- Verified Glazy Source Box -->
+            <div class="bg-[#F3EDE3] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#E5DDD0]">
               <div class="min-w-0">
-                <div id="reveal-ref-source" class="text-[11px] font-medium text-stone-500">参考来源 · Verified Source</div>
+                <div id="reveal-ref-source" class="text-[11px] font-semibold text-stone-600">Glazy 实证来源 · Verified on Glazy</div>
                 <a id="reveal-ref-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-[#2A5D84] hover:underline break-all"></a>
               </div>
-              <button id="copy-ref-btn" type="button" class="text-xs px-3.5 py-2 rounded-full bg-[#1F1D1B] hover:bg-[#3A3430] text-white font-medium shrink-0 transition">
-                复制链接 · Copy
-              </button>
+              <div class="flex items-center gap-2 shrink-0">
+                <a id="open-glazy-btn" href="#" target="_blank" rel="noopener noreferrer" class="text-xs px-3.5 py-2 rounded-full bg-[#A64B2A] hover:bg-[#8E3D20] text-white font-semibold transition">
+                  Glazy 核验 ↗
+                </a>
+                <button id="copy-ref-btn" type="button" class="text-xs px-3 py-2 rounded-full bg-[#1F1D1B] hover:bg-[#3A3430] text-white font-medium transition">
+                  复制链接 · Copy
+                </button>
+              </div>
             </div>
 
             <button id="next-question-btn" type="button" class="btn-kiln w-full py-3.5 px-6 rounded-2xl text-white font-semibold text-base">
@@ -587,14 +599,14 @@
   },
   "glossy_white": {
     "id": "glossy_white",
-    "zh": "乳浊亮光白",
-    "en": "Opaque Glossy White",
+    "zh": "乳浊亮光白 / 糠白",
+    "en": "Opaque Glossy White / Nuka",
     "swatch": "#F4F1EA"
   },
   "floating_blue": {
     "id": "floating_blue",
-    "zh": "浮蓝（窑变蓝）",
-    "en": "Variegated Floating Blue",
+    "zh": "浮蓝 / 窑变蓝",
+    "en": "Variegated Floating / Rutile Blue",
     "swatch": "#3B6487"
   },
   "cobalt_blue": {
@@ -625,7 +637,7 @@
     "id": "raspberry_red",
     "zh": "铬锡粉红 / 覆盆子红",
     "en": "Chrome-Tin Pink / Raspberry",
-    "swatch": "#B84A6A"
+    "swatch": "#C96A88"
   },
   "honey_amber": {
     "id": "honey_amber",
@@ -660,15 +672,15 @@
   "crystalline_gold": {
     "id": "crystalline_gold",
     "zh": "锌结晶白 / 淡金",
-    "en": "Zinc Crystalline White / Gold",
+    "en": "Zinc Crystalline White / Frost",
     "swatch": "#D9C89E"
   }
 };
 
     const GLAZE_QUESTIONS = [
   {
-    "id": "q01",
-    "code": "LEACH-4321",
+    "id": "g3294",
+    "code": "GLAZY #3294",
     "difficulty": "easy",
     "nameEn": "Leach 4321 Celadon",
     "nameZh": "伯纳德·利奇 4321 经典青瓷釉",
@@ -708,26 +720,26 @@
         "isAdditive": false
       },
       {
-        "nameEn": "Red Iron Oxide",
-        "nameZh": "氧化铁红",
-        "amount": 2.0,
+        "nameEn": "Yellow Iron Oxide",
+        "nameZh": "氧化铁黄",
+        "amount": 1.0,
         "isAdditive": true
       }
     ],
-    "hintEn": "The textbook 40-30-20-10 high-fire base with zero frit and a classic 2% Red Iron Oxide addition.",
-    "hintZh": "陶艺界最经典的 40-30-20-10 纯矿物高温基础釉（无熔块），仅外加 2% 氧化铁红。",
-    "explanationEn": "Potash feldspar, silica, whiting, and kaolin in a 40:30:20:10 ratio melt cleanly only at Cone 9–10 high fire. Adding 2% red iron oxide in a reduction kiln reduces Fe2O3 to ferrous oxide (FeO), producing classic jade celadon green.",
-    "explanationZh": "钾长石、石英、方解石与高岭土按 4:3:2:1 组成的无熔块基础釉需在 Cone 9–10 高温成熟；外加 2% 氧化铁红在还原焰中被还原为二价铁，烧出温润清透的传统青瓷绿。",
-    "imageUrl": "https://i0.wp.com/elizabethbellceramics.com/wp-content/uploads/2024/10/IMG_6788.jpg?resize=1024%2C576&ssl=1",
-    "referenceUrl": "https://wiki.glazy.org/t/celadon-high-fire-glazes/93.html",
-    "sourceName": "Glazy Ceramics Wiki"
+    "hintEn": "The textbook 40-30-20-10 high-fire base with zero frit and a gentle 1% iron oxide addition.",
+    "hintZh": "陶艺界最经典的 40-30-20-10 纯矿物高温基础釉（无熔块），仅外加 1% 氧化铁黄。",
+    "explanationEn": "Potash feldspar, silica, whiting, and kaolin in a 40:30:20:10 ratio melt cleanly at Cone 10 high fire. Just 1% iron oxide in a reduction atmosphere reduces Fe3+ to ferrous oxide (FeO), producing pale jade celadon green.",
+    "explanationZh": "钾长石、石英、方解石与高岭土按 4:3:2:1 组成的无熔块基础釉需在 Cone 10 高温成熟；1% 氧化铁在还原焰中被还原为二价铁，烧出温润清透的传统青瓷绿。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/94/l_3294.561f1b670a1d2.jpg?width=1280&height=1280&quality=72&aspect_ratio=1%3A1&crop_gravity=center",
+    "referenceUrl": "https://glazy.org/recipes/3294",
+    "sourceName": "Glazy #3294"
   },
   {
-    "id": "q02",
-    "code": "ROY-TENMOKU",
+    "id": "g3416",
+    "code": "GLAZY #3416",
     "difficulty": "easy",
-    "nameEn": "Roy Tenmoku",
-    "nameZh": "经典长石天目釉 (Roy Tenmoku)",
+    "nameEn": "Coleman Tenmoku",
+    "nameZh": "科尔曼经典高温天目釉",
     "coneLabel": "Cone 10 (~1300°C)",
     "firing": "high",
     "atmosphere": "reduction",
@@ -740,156 +752,100 @@
     ],
     "ingredients": [
       {
-        "nameEn": "G200 Potash Feldspar",
-        "nameZh": "钾长石 (G200)",
-        "amount": 60.4,
+        "nameEn": "Potash Feldspar",
+        "nameZh": "钾长石",
+        "amount": 52.91,
         "isAdditive": false
       },
       {
         "nameEn": "Silica (Quartz)",
         "nameZh": "石英（二氧化硅）",
-        "amount": 21.1,
+        "amount": 28.57,
         "isAdditive": false
       },
       {
         "nameEn": "Whiting (Calcium Carbonate)",
         "nameZh": "方解石（碳酸钙）",
-        "amount": 12.2,
+        "amount": 10.58,
         "isAdditive": false
       },
       {
-        "nameEn": "OM4 Ball Clay",
-        "nameZh": "球土 (OM4)",
-        "amount": 6.2,
+        "nameEn": "Kaolin",
+        "nameZh": "高岭土",
+        "amount": 7.94,
         "isAdditive": false
       },
       {
-        "nameEn": "Red Iron Oxide",
-        "nameZh": "氧化铁红",
-        "amount": 7.7,
-        "isAdditive": true
-      },
-      {
-        "nameEn": "Tin Oxide",
-        "nameZh": "氧化锡",
-        "amount": 1.0,
+        "nameEn": "Iron Oxide",
+        "nameZh": "氧化铁",
+        "amount": 7.41,
         "isAdditive": true
       }
     ],
-    "hintEn": "60% potash feldspar + silica + whiting with zero boron frit, and nearly 8% Red Iron Oxide!",
-    "hintZh": "60% 钾长石配石英与方解石（无任何低温熔块），外加近 8% 的高浓度氧化铁红！",
-    "explanationEn": "A feldspar-whiting-silica base without boron frit requires Cone 10 high fire. At ~8% Red Iron Oxide, iron acts as both a dark colorant and flux in reduction—firing glossy jet-black where thick and breaking rust-brown on rims.",
-    "explanationZh": "无熔块的钾长石-方解石-石英体系需 Cone 10 高温烧成；近 8% 的高比例氧化铁在还原焰中呈色并助熔，釉厚处乌黑油亮、口沿薄处泛出经典的铁锈褐（天目釉）。",
-    "imageUrl": "https://keramoslab.com.br/colecao/k-02.jpg",
-    "referenceUrl": "https://www.nowwhatpotteryworks.com/post/updated-glaze-recipes-cone-10",
-    "sourceName": "Now What Pottery Works"
+    "hintEn": "High potash feldspar + silica + whiting with zero boron frit, and over 7% Iron Oxide!",
+    "hintZh": "无任何熔块的钾长石-石英-方解石高温体系，外加超过 7% 的高浓度氧化铁！",
+    "explanationEn": "A pure feldspar-silica-whiting-kaolin base without boron frits requires Cone 10 high fire. At 7.4% iron oxide in reduction, iron saturates the glass to produce glossy jet-black Tenmoku that breaks amber-brown on edges.",
+    "explanationZh": "无熔块的钾长石-石英-方解石体系需 Cone 10 高温烧成；7.4% 高比例氧化铁在还原焰中使釉厚处乌黑油亮、口沿薄处透出经典铁锈褐（天目釉）。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/16/l_3416.56543dbcd4218.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/3416",
+    "sourceName": "Glazy #3416"
   },
   {
-    "id": "q09",
-    "code": "G1916Q",
+    "id": "g338",
+    "code": "GLAZY #338",
     "difficulty": "easy",
-    "nameEn": "Low-Fire Expansion-Adjustable Transparent",
-    "nameZh": "低温可调膨胀透明亮光釉",
-    "coneLabel": "Cone 06–04 (~999–1060°C)",
-    "firing": "low",
-    "atmosphere": "oxidation",
+    "nameEn": "Clear Pete Pinnell",
+    "nameZh": "皮特·皮内尔高温透明亮光釉",
+    "coneLabel": "Cone 10 (~1300°C)",
+    "firing": "high",
+    "atmosphere": "both",
     "colorId": "glossy_clear",
     "colorSwatch": "#DCE7EC",
     "distractorColors": [
       "matte_white",
       "celadon_green",
-      "turquoise_blue"
+      "glossy_white"
     ],
     "ingredients": [
       {
-        "nameEn": "Ferro Frit 3195",
-        "nameZh": "3195 硼钙熔块",
-        "amount": 65.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "No. 5 Ball Clay",
-        "nameZh": "球土 (Ball Clay)",
-        "amount": 15.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Ferro Frit 3110",
-        "nameZh": "3110 高钠熔块",
-        "amount": 10.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Ferro Frit 3249",
-        "nameZh": "3249 低膨胀镁熔块",
-        "amount": 10.0,
-        "isAdditive": false
-      }
-    ],
-    "hintEn": "85% of the entire recipe consists of pre-melted Ferro Frits, with zero colorants.",
-    "hintZh": "整个配方高达 85% 都是预熔熔块（Frit），且没有任何着色氧化物。",
-    "explanationEn": "85% pre-melted boron/alkali frits with 15% ball clay for suspension is the unmistakable signature of a Low-Fire (Cone 06–04) Oxidation transparent glossy glaze.",
-    "explanationZh": "85% 高比例熔块搭配 15% 球土悬浮，是典型的低温（Cone 06–04）氧化焰透明亮光基础釉；未加着色剂即呈清澈玻璃质感。",
-    "imageUrl": "https://s3-us-west-2.amazonaws.com/reference/images/pictures/vesvygunij.jpg",
-    "referenceUrl": "https://digitalfire.com/recipe/g1916q",
-    "sourceName": "Digitalfire"
-  },
-  {
-    "id": "q10",
-    "code": "G3879",
-    "difficulty": "easy",
-    "nameEn": "Cone 04+ UltraClear Glossy Base",
-    "nameZh": "低温超透亮光基础釉",
-    "coneLabel": "Cone 06–04 (~999–1060°C)",
-    "firing": "low",
-    "atmosphere": "oxidation",
-    "colorId": "glossy_clear",
-    "colorSwatch": "#DCE7EC",
-    "distractorColors": [
-      "matte_white",
-      "honey_amber",
-      "shino_orange"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Fusion Frit F-524",
-        "nameZh": "F-524 低温熔块",
-        "amount": 82.9,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "EPK Kaolin",
-        "nameZh": "高岭土 (EPK)",
-        "amount": 8.8,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Silica",
+        "nameEn": "Silica (Quartz)",
         "nameZh": "石英（二氧化硅）",
-        "amount": 4.4,
+        "amount": 35.0,
         "isAdditive": false
       },
       {
-        "nameEn": "Fusion Frit F-69",
-        "nameZh": "F-69 低膨胀熔块",
-        "amount": 3.9,
+        "nameEn": "Potash Feldspar",
+        "nameZh": "钾长石",
+        "amount": 25.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Grolleg Kaolin",
+        "nameZh": "高岭土 (Grolleg)",
+        "amount": 20.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 20.0,
         "isAdditive": false
       }
     ],
-    "hintEn": "Almost 87% pre-melted Fusion Frits with tiny amounts of kaolin and silica—built to melt ultra-clean at earthenware temperatures.",
-    "hintZh": "近 87% 的预熔熔块配少量高岭土与石英，专为低温陶土打造超清澈玻璃层。",
-    "explanationEn": "With 86.8% high-boron frits and very low clay/silica, this recipe melts completely at Cone 06–04 oxidation. The pre-melted frits minimize gas bubbles, yielding an ultra-clear glossy glaze ideal over underglazes.",
-    "explanationZh": "86.8% 的高硼预熔熔块让它在低温 Cone 06–04 氧化焰即可充分熔融，且产气量极低，烧成几乎无微气泡的超透亮光釉。",
-    "imageUrl": "https://s3-us-west-2.amazonaws.com/reference/images/pictures/drkaany8vb.jpg",
-    "referenceUrl": "https://digitalfire.com/recipe/g3879",
-    "sourceName": "Digitalfire"
+    "hintEn": "Just 4 pure high-fire minerals (Silica, Feldspar, Kaolin, Whiting) with zero frit and zero colorants.",
+    "hintZh": "仅由石英、钾长石、高岭土、方解石四种高温纯矿物组成，无熔块且无任何着色剂。",
+    "explanationEn": "High silica (35%), potash feldspar, whiting, and clean Grolleg kaolin form a textbook Cone 10 transparent glossy glaze. With no atmosphere-sensitive colorants, it fires crystal clear in both oxidation and reduction.",
+    "explanationZh": "35% 高石英配钾长石、方解石与高纯度高岭土，是标准的 Cone 10 高温透明釉；因不含着色氧化物，在氧化与还原焰中均能烧出清澈玻璃层。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/38/l_338.5e515624d4a7b.jpg",
+    "referenceUrl": "https://glazy.org/recipes/338",
+    "sourceName": "Glazy #338"
   },
   {
-    "id": "q11",
-    "code": "G1216M",
+    "id": "g10997",
+    "code": "GLAZY #10997",
     "difficulty": "easy",
-    "nameEn": "Cone 6 Ultraclear for Porcelains",
-    "nameZh": "中温瓷土超透亮光釉 (G1216M)",
+    "nameEn": "Sue's Clear (Cedar Hill)",
+    "nameZh": "中温透明亮光基础釉 (Sue's Clear)",
     "coneLabel": "Cone 6 (~1222°C)",
     "firing": "mid",
     "atmosphere": "oxidation",
@@ -902,56 +858,230 @@
     ],
     "ingredients": [
       {
-        "nameEn": "EPK Kaolin",
+        "nameEn": "Minspar 200 (Soda Feldspar)",
+        "nameZh": "钠长石 (Minspar 200)",
+        "amount": 24.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "EP Kaolin",
         "nameZh": "高岭土 (EPK)",
-        "amount": 24.8,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Silica",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 23.8,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Ferro Frit 3134",
-        "nameZh": "3134 硼钙熔块",
-        "amount": 23.2,
+        "amount": 21.0,
         "isAdditive": false
       },
       {
         "nameEn": "Wollastonite",
         "nameZh": "硅灰石",
-        "amount": 15.2,
+        "amount": 16.0,
         "isAdditive": false
       },
       {
-        "nameEn": "Minspar 200 (Soda Feldspar)",
-        "nameZh": "钠长石 (Minspar 200)",
-        "amount": 8.6,
+        "nameEn": "Ferro Frit 3124",
+        "nameZh": "3124 硼钙熔块",
+        "amount": 14.0,
         "isAdditive": false
       },
       {
-        "nameEn": "Talc",
-        "nameZh": "滑石",
-        "amount": 4.3,
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 14.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Ferro Frit 3134",
+        "nameZh": "3134 硼钙熔块",
+        "amount": 9.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 2.0,
         "isAdditive": false
       }
     ],
-    "hintEn": "Around 23% Boron Frit 3134 balanced with kaolin, silica, and wollastonite—and zero colorants or opacifiers.",
-    "hintZh": "约 23% 的 3134 硼钙熔块搭配高岭土、石英与硅灰石，且不含任何着色剂或乳浊剂。",
-    "explanationEn": "23.2% Ferro Frit 3134 supplies the exact boron level needed to mature at Cone 6 oxidation, while balanced silica, kaolin, and wollastonite form a crystal-clear, low-expansion glossy glass.",
-    "explanationZh": "23.2% 的 3134 硼钙熔块精准将烧成温度定在中温 Cone 6 氧化焰；无着色剂且硅铝钙平衡，烧成清澈不开片的亮光透明釉。",
-    "imageUrl": "https://s3-us-west-2.amazonaws.com/reference/images/recipes/xomjajugyp.jpg",
-    "referenceUrl": "https://digitalfire.com/recipe/g1216m",
-    "sourceName": "Digitalfire"
+    "hintEn": "23% combined Boron Frits (3124 + 3134) balanced with feldspar, kaolin, wollastonite, and silica—zero colorants.",
+    "hintZh": "合计 23% 的硼钙熔块（3124 + 3134）搭配长石、高岭土、硅灰石与石英，不含任何着色剂。",
+    "explanationEn": "23% combined Ferro Frits 3124 and 3134 provide the exact boron fluxing needed for Cone 6 oxidation. With zero opacifiers or colorants, it fires into a bright, transparent glossy clear glaze.",
+    "explanationZh": "总计 23% 的 3124 与 3134 硼钙熔块精准将成熟温度锁定在中温 Cone 6 氧化焰；无乳浊或着色剂，烧成清澈通透的亮光透明釉。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/97/l_10997.64e942f806e7e.jpg",
+    "referenceUrl": "https://glazy.org/recipes/10997",
+    "sourceName": "Glazy #10997"
   },
   {
-    "id": "q12",
-    "code": "SIEBERT-MAJOLICA",
+    "id": "g149603",
+    "code": "GLAZY #149603",
     "difficulty": "easy",
-    "nameEn": "Siebert Low-Fire Majolica White",
-    "nameZh": "西伯特低温马约利卡乳白釉",
+    "nameEn": "Skim Milk White",
+    "nameZh": "中温脱脂乳白釉 (Skim Milk White)",
+    "coneLabel": "Cone 6 (~1222°C)",
+    "firing": "mid",
+    "atmosphere": "oxidation",
+    "colorId": "glossy_white",
+    "colorSwatch": "#F4F1EA",
+    "distractorColors": [
+      "glossy_clear",
+      "matte_white",
+      "chun_blue"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "EP Kaolin",
+        "nameZh": "高岭土 (EPK)",
+        "amount": 31.7,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Ferro Frit 3124",
+        "nameZh": "3124 硼钙熔块",
+        "amount": 31.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 26.2,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 20.1,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Zircopax (Zirconium Silicate)",
+        "nameZh": "硅酸锆 (Zircopax)",
+        "amount": 10.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "Moderate Frit 3124 (~28% normalized) puts this squarely at mid-fire, and +10% Zircopax is the classic white opacifier.",
+    "hintZh": "中等比例 3124 熔块锁定中温 Cone 6，外加 10% 硅酸锆（Zircopax）是标准的亮白乳浊剂。",
+    "explanationEn": "Ferro Frit 3124 fluxes the kaolin-silica-whiting base cleanly at Cone 6 oxidation, while 10% Zircopax (zirconium silicate) reflects light across the glass to yield an opaque, clean white surface.",
+    "explanationZh": "3124 硼钙熔块使高岭土-石英-方解石体系在中温 Cone 6 氧化焰成熟；10% 硅酸锆在玻璃相中产生强烈乳浊散射，呈现洁净柔和的亮白色。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/03/l_149603.6126bd234ab22.png?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/149603",
+    "sourceName": "Glazy #149603"
+  },
+  {
+    "id": "g127706",
+    "code": "GLAZY #127706",
+    "difficulty": "easy",
+    "nameEn": "Cobalt Dolomite Blue (Verde Cobre Base)",
+    "nameZh": "中温深钴蓝釉 (Cobalt Blue)",
+    "coneLabel": "Cone 6 (~1222°C)",
+    "firing": "mid",
+    "atmosphere": "oxidation",
+    "colorId": "cobalt_blue",
+    "colorSwatch": "#274E8C",
+    "distractorColors": [
+      "floating_blue",
+      "turquoise_blue",
+      "tenmoku_black"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Potash Feldspar",
+        "nameZh": "钾长石",
+        "amount": 39.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 30.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Dolomite",
+        "nameZh": "白云石",
+        "amount": 18.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Gerstley Borate",
+        "nameZh": "格斯特利硼酸盐",
+        "amount": 13.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Cobalt Carbonate",
+        "nameZh": "碳酸钴",
+        "amount": 5.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "13% Gerstley Borate brings the feldspar-dolomite base down to Cone 6, and 5% Cobalt Carbonate is an unmistakable colorant!",
+    "hintZh": "13% 格斯特利硼酸盐将长石-白云石基础釉降至中温，而高达 5% 的碳酸钴是极强力的蓝色着色剂！",
+    "explanationEn": "13% Gerstley Borate supplies boron for Cone 6 oxidation while 18% Dolomite softens the sheen to semi-matte. Cobalt Carbonate is the strongest blue ceramic oxide—at 5%, it yields a deep, rich cobalt blue with subtle magnesia violet undertones.",
+    "explanationZh": "13% 格斯特利硼酸盐提供中温助熔，18% 白云石赋予半哑光质感；5% 高浓度碳酸钴在氧化焰中呈现极为浓郁深邃的宝石钴蓝色。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/06/l_127706.6036bc4210b94.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/127706",
+    "sourceName": "Glazy #127706"
+  },
+  {
+    "id": "g1658",
+    "code": "GLAZY #1658",
+    "difficulty": "easy",
+    "nameEn": "Clear Digitalfire Low-Fire",
+    "nameZh": "低温透明亮光基础釉 (Clear 06–04)",
+    "coneLabel": "Cone 06–04 (~999–1060°C)",
+    "firing": "low",
+    "atmosphere": "oxidation",
+    "colorId": "glossy_clear",
+    "colorSwatch": "#DCE7EC",
+    "distractorColors": [
+      "matte_white",
+      "glossy_white",
+      "turquoise_blue"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Ferro Frit 3124",
+        "nameZh": "3124 硼钙熔块",
+        "amount": 40.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Ferro Frit 3134",
+        "nameZh": "3134 硼钙熔块",
+        "amount": 40.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "EP Kaolin",
+        "nameZh": "高岭土 (EPK)",
+        "amount": 15.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 5.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Bentonite",
+        "nameZh": "膨润土",
+        "amount": 1.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "80% of the entire recipe is pre-melted Ferro Frits (3124 + 3134), with zero colorants or opacifiers.",
+    "hintZh": "高达 80% 都是预熔硼钙熔块（3124 + 3134），且不含任何着色剂或乳浊剂。",
+    "explanationEn": "80% boron-calcium frits with 15% EPK kaolin for suspension is the unmistakable signature of a Low-Fire (Cone 06–04) Oxidation transparent glossy glaze.",
+    "explanationZh": "80% 高比例熔块搭配 15% 高岭土悬浮，是典型的低温（Cone 06–04）氧化焰透明亮光基础釉；无着色剂即烧成清澈玻璃层。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/58/l_1658.5a77ceca2392d.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/1658",
+    "sourceName": "Glazy #1658"
+  },
+  {
+    "id": "g11469",
+    "code": "GLAZY #11469",
+    "difficulty": "easy",
+    "nameEn": "Arbuckle's Majolica White",
+    "nameZh": "阿巴克尔低温马约利卡乳白釉",
     "coneLabel": "Cone 04 (~1060°C)",
     "firing": "low",
     "atmosphere": "oxidation",
@@ -966,25 +1096,37 @@
       {
         "nameEn": "Ferro Frit 3124",
         "nameZh": "3124 硼钙熔块",
-        "amount": 76.2,
+        "amount": 65.7,
         "isAdditive": false
       },
       {
-        "nameEn": "EPK Kaolin",
+        "nameEn": "G200 Potash Feldspar",
+        "nameZh": "钾长石 (G200)",
+        "amount": 17.2,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "EP Kaolin",
         "nameZh": "高岭土 (EPK)",
-        "amount": 12.9,
+        "amount": 10.8,
         "isAdditive": false
       },
       {
-        "nameEn": "Silica (Flint)",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 10.9,
+        "nameEn": "Nepheline Syenite",
+        "nameZh": "霞石正长岩",
+        "amount": 6.2,
         "isAdditive": false
       },
       {
         "nameEn": "Zircopax (Zirconium Silicate)",
         "nameZh": "硅酸锆 (Zircopax)",
-        "amount": 9.9,
+        "amount": 10.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Tin Oxide",
+        "nameZh": "氧化锡",
+        "amount": 5.0,
         "isAdditive": true
       },
       {
@@ -994,59 +1136,437 @@
         "isAdditive": true
       }
     ],
-    "hintEn": "Over 76% Frit 3124 signals earthenware heat, and ~10% Zircopax is the classic glossy white opacifier.",
-    "hintZh": "高达 76% 的 3124 熔块锁定低温区间，外加近 10% 的硅酸锆（Zircopax）是经典的乳浊增白剂。",
-    "explanationEn": "76.2% Ferro Frit 3124 melts readily at Cone 04 oxidation. Adding ~10% Zircopax (zirconium silicate) creates a crisp, opaque glossy white canvas traditionally used for painted Majolica brushwork.",
-    "explanationZh": "76.2% 的 3124 硼钙熔块在低温 Cone 04 氧化焰即可熔融；约 10% 硅酸锆使釉面转为致密亮白的乳浊釉，常用于马约利卡釉上彩绘底釉。",
-    "imageUrl": "",
-    "referenceUrl": "https://www.lindaarbuckle.com/handouts/lowfire-glaze-recipes.htm",
-    "sourceName": "Linda Arbuckle Ceramics"
+    "hintEn": "Over 65% Frit 3124 signals earthenware heat, and +10% Zircopax + 5% Tin Oxide gives bright opaque white.",
+    "hintZh": "65.7% 的 3124 熔块锁定低温区间，外加 10% 硅酸锆与 5% 氧化锡双重强力增白乳浊。",
+    "explanationEn": "Linda Arbuckle's famous Cone 04 oxidation Majolica glaze pairs 65.7% Ferro Frit 3124 with dual opacifiers (10% Zircopax + 5% Tin Oxide) to create a lush, glossy snow-white canvas for painted brushwork.",
+    "explanationZh": "Linda Arbuckle 经典的低温 Cone 04 氧化焰马约利卡釉：65.7% 熔块提供低温熔融，10% 硅酸锆加 5% 氧化锡打造细腻亮白的乳浊釉面。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/69/l_11469.59de9ff04aa0a.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/11469",
+    "sourceName": "Glazy #11469"
   },
   {
-    "id": "q13",
-    "code": "ALFRED-CELADON",
+    "id": "g479131",
+    "code": "GLAZY #479131",
     "difficulty": "easy",
-    "nameEn": "Alfred Classic Celadon",
-    "nameZh": "阿尔弗雷德经典青瓷釉",
+    "nameEn": "Water Blue Alkaline Turquoise",
+    "nameZh": "低温高钠孔雀蓝釉 (Water Blue)",
+    "coneLabel": "Cone 06–04 (~999–1060°C)",
+    "firing": "low",
+    "atmosphere": "oxidation",
+    "colorId": "turquoise_blue",
+    "colorSwatch": "#2E8B8B",
+    "distractorColors": [
+      "copper_green",
+      "cobalt_blue",
+      "copper_red"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Ferro Frit 3110",
+        "nameZh": "3110 高钠碱性熔块",
+        "amount": 77.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 9.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "EP Kaolin",
+        "nameZh": "高岭土 (EPK)",
+        "amount": 7.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Ferro Frit 3134",
+        "nameZh": "3134 硼钙熔块",
+        "amount": 7.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Bentonite",
+        "nameZh": "膨润土",
+        "amount": 3.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Copper Carbonate",
+        "nameZh": "碳酸铜",
+        "amount": 2.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "84% total Frit—mostly high-sodium Frit 3110—combined with 2% Copper Carbonate in oxidation.",
+    "hintZh": "高达 84% 熔块（主体为高钠 3110 熔块）配合 2% 碳酸铜——铜在强碱性低温釉中会呈现什么经典色调？",
+    "explanationEn": "84% frits mature at low-fire (Cone 06–04) oxidation. Because Ferro Frit 3110 is intensely high in sodium (alkaline) and low in alumina, 2% copper carbonate shifts from green into brilliant Egyptian turquoise blue.",
+    "explanationZh": "84% 熔块锁定低温氧化焰；由于 3110 熔块含极高氧化钠且低铝，2% 碳酸铜在强碱性玻璃相中从常规铜绿转变为晶莹夺目的孔雀蓝。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/31/l_479131.6656267bc974b.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/479131",
+    "sourceName": "Glazy #479131"
+  },
+  {
+    "id": "g807658",
+    "code": "GLAZY #807658",
+    "difficulty": "easy",
+    "nameEn": "Amber Gloss (Low-Fire)",
+    "nameZh": "低温琥珀蜂蜜亮光釉 (Amber Gloss)",
+    "coneLabel": "Cone 06–04 (~999–1060°C)",
+    "firing": "low",
+    "atmosphere": "oxidation",
+    "colorId": "honey_amber",
+    "colorSwatch": "#9E622B",
+    "distractorColors": [
+      "tenmoku_black",
+      "celadon_green",
+      "iron_red"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Ferro Frit 3124",
+        "nameZh": "3124 硼钙熔块",
+        "amount": 80.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "EP Kaolin",
+        "nameZh": "高岭土 (EPK)",
+        "amount": 10.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 10.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Red Iron Oxide",
+        "nameZh": "氧化铁红",
+        "amount": 4.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Rutile",
+        "nameZh": "金红石",
+        "amount": 4.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "80% Frit 3124 signals earthenware heat, tinted by moderate Red Iron Oxide (4%) and Rutile (4%).",
+    "hintZh": "80% 的 3124 熔块锁定低温氧化焰，外加中等剂量的氧化铁红（4%）与金红石（4%）。",
+    "explanationEn": "80% Ferro Frit 3124 melts at Cone 06–04 oxidation. In an oxidizing kiln, 4% red iron oxide produces warm honey-amber glass, while 4% rutile adds subtle golden-brown richness.",
+    "explanationZh": "80% 的 3124 熔块在低温 Cone 06–04 氧化焰熔融；4% 氧化铁红在氧化气氛中呈温暖的琥珀蜂蜜色，4% 金红石进一步增添金褐层次感。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/58/l_807658.6a08de8c81502.jpg",
+    "referenceUrl": "https://glazy.org/recipes/807658",
+    "sourceName": "Glazy #807658"
+  },
+  {
+    "id": "g127463",
+    "code": "GLAZY #127463",
+    "difficulty": "easy",
+    "nameEn": "Low-Fire Matte White",
+    "nameZh": "低温丝滑哑光白釉 (Matte White)",
+    "coneLabel": "Cone 04 (~1060°C)",
+    "firing": "low",
+    "atmosphere": "oxidation",
+    "colorId": "matte_white",
+    "colorSwatch": "#EAE4D8",
+    "distractorColors": [
+      "glossy_clear",
+      "glossy_white",
+      "shino_orange"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Ferro Frit 3195",
+        "nameZh": "3195 硼钙熔块",
+        "amount": 44.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Grolleg Kaolin",
+        "nameZh": "高岭土 (Grolleg)",
+        "amount": 28.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Nepheline Syenite",
+        "nameZh": "霞石正长岩",
+        "amount": 18.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 10.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Zircopax (Zirconium Silicate)",
+        "nameZh": "硅酸锆 (Zircopax)",
+        "amount": 10.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "44% high-boron Frit 3195 melts at low fire, while 28% Kaolin + 10% Whiting keeps the surface alumina-matte, whitened by Zircopax.",
+    "hintZh": "44% 高硼 3195 熔块实现低温熔融，而 28% 高岭土与 10% 方解石形成高铝哑光结构，并配 10% 硅酸锆增白。",
+    "explanationEn": "44% Ferro Frit 3195 provides ample boron to fire at Cone 04 oxidation, while high alumina from 28% Grolleg kaolin and 18% nepheline syenite prevents full gloss, yielding a soft matte white opacified by 10% Zircopax.",
+    "explanationZh": "44% 的 3195 高硼熔块支持低温 Cone 04 氧化焰烧成；28% 高岭土与 18% 霞石正长岩带来高氧化铝哑光效果，10% 硅酸锆使其呈温润的哑光乳白。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/63/l_127463.603596036b8ec.jpg",
+    "referenceUrl": "https://glazy.org/recipes/127463",
+    "sourceName": "Glazy #127463"
+  },
+  {
+    "id": "g3812",
+    "code": "GLAZY #3812",
+    "difficulty": "medium",
+    "nameEn": "Dolomite White Matte",
+    "nameZh": "高温白云石丝滑哑光白釉",
+    "coneLabel": "Cone 9–10 (~1280–1300°C)",
+    "firing": "high",
+    "atmosphere": "reduction",
+    "colorId": "matte_white",
+    "colorSwatch": "#EAE4D8",
+    "distractorColors": [
+      "glossy_clear",
+      "chun_blue",
+      "celadon_green"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Potash Feldspar",
+        "nameZh": "钾长石",
+        "amount": 50.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Dolomite",
+        "nameZh": "白云石",
+        "amount": 20.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Kaolin",
+        "nameZh": "高岭土",
+        "amount": 20.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Bone Ash",
+        "nameZh": "骨灰（磷酸钙）",
+        "amount": 10.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Tin Oxide",
+        "nameZh": "氧化锡",
+        "amount": 5.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "Zero boron frit, 50% Potash Feldspar + 20% Dolomite (magnesia matte former) + 10% Bone Ash and 5% Tin Oxide.",
+    "hintZh": "无熔块高温体系，20% 白云石（经典镁质哑光剂）配 10% 骨灰与 5% 氧化锡。",
+    "explanationEn": "Without boron frits, this 50% feldspar + 20% dolomite + 20% kaolin recipe requires Cone 9–10 high fire. Dolomite introduces MgO for a buttery satin-matte surface, while Bone Ash and 5% Tin Oxide create a warm opaque white.",
+    "explanationZh": "无熔块的钾长石-白云石-高岭土体系需高温 Cone 9–10 烧成；20% 白云石引入氧化镁形成细腻丝滑的镁质哑光，骨灰与 5% 氧化锡共同赋予柔和乳白质感。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/12/l_3812.56ccc8b1b1a51.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/3812",
+    "sourceName": "Glazy #3812"
+  },
+  {
+    "id": "g10983",
+    "code": "GLAZY #10983",
+    "difficulty": "medium",
+    "nameEn": "Turner's Wood-Ash Celadon",
+    "nameZh": "特纳草木灰青瓷釉 (Turner's Celadon)",
     "coneLabel": "Cone 10 (~1300°C)",
     "firing": "high",
     "atmosphere": "reduction",
     "colorId": "celadon_green",
     "colorSwatch": "#7FA38D",
     "distractorColors": [
+      "honey_amber",
       "tenmoku_black",
-      "copper_green",
-      "glossy_clear"
+      "copper_green"
     ],
     "ingredients": [
       {
         "nameEn": "Silica (Quartz)",
         "nameZh": "石英（二氧化硅）",
-        "amount": 33.0,
+        "amount": 30.7,
         "isAdditive": false
       },
       {
-        "nameEn": "Custer Potash Feldspar",
+        "nameEn": "Custer Feldspar",
         "nameZh": "钾长石 (Custer)",
-        "amount": 27.0,
+        "amount": 25.5,
         "isAdditive": false
       },
       {
         "nameEn": "Whiting (Calcium Carbonate)",
         "nameZh": "方解石（碳酸钙）",
-        "amount": 20.0,
+        "amount": 19.3,
         "isAdditive": false
       },
       {
-        "nameEn": "EPK Kaolin",
-        "nameZh": "高岭土 (EPK)",
-        "amount": 20.0,
+        "nameEn": "OM4 Ball Clay",
+        "nameZh": "球土 (OM4)",
+        "amount": 13.2,
         "isAdditive": false
+      },
+      {
+        "nameEn": "EP Kaolin",
+        "nameZh": "高岭土 (EPK)",
+        "amount": 6.6,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Mixed Wood Ash",
+        "nameZh": "草木灰",
+        "amount": 4.7,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Bentonite",
+        "nameZh": "膨润土",
+        "amount": 2.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Yellow Ochre",
+        "nameZh": "黄赭石（含铁黏土）",
+        "amount": 2.0,
+        "isAdditive": true
       },
       {
         "nameEn": "Red Iron Oxide",
         "nameZh": "氧化铁红",
-        "amount": 2.0,
+        "amount": 1.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "High-fire silica-feldspar-whiting base with a touch of wood ash (~5%) and ~2–3% total iron sources (Yellow Ochre + Red Iron).",
+    "hintZh": "高温石灰釉体系，搭配 4.7% 草木灰及少量铁源（2% 黄赭石 + 1% 氧化铁红）。",
+    "explanationEn": "This classic Cone 10 reduction celadon blends a high-lime silica-feldspar base with 4.7% wood ash for depth. Low iron from 2% yellow ochre and 1% red iron oxide reduces to a lush, translucent jade green.",
+    "explanationZh": "经典的 Cone 10 还原焰石灰青瓷：4.7% 草木灰增添天然温润光泽，低剂量铁源（黄赭石 + 1% 铁红）在还原气氛中烧出清透玉质青绿。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/83/l_10983.59ad97a98836c.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/10983",
+    "sourceName": "Glazy #10983"
+  },
+  {
+    "id": "g8892",
+    "code": "GLAZY #8892",
+    "difficulty": "medium",
+    "nameEn": "Liz Kraus Shino",
+    "nameZh": "利兹·克劳斯志野釉 (Spodumene Shino)",
+    "coneLabel": "Cone 9–10 (~1280–1300°C)",
+    "firing": "high",
+    "atmosphere": "reduction",
+    "colorId": "shino_orange",
+    "colorSwatch": "#C96D3B",
+    "distractorColors": [
+      "matte_white",
+      "celadon_green",
+      "glossy_clear"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Nepheline Syenite",
+        "nameZh": "霞石正长岩",
+        "amount": 40.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Spodumene",
+        "nameZh": "锂辉石 (Spodumene)",
+        "amount": 30.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "OM4 Ball Clay",
+        "nameZh": "球土 (OM4)",
+        "amount": 17.04,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Soda Ash (Sodium Carbonate)",
+        "nameZh": "纯碱（碳酸钠）",
+        "amount": 7.96,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "EP Kaolin",
+        "nameZh": "高岭土 (EPK)",
+        "amount": 5.0,
+        "isAdditive": false
+      }
+    ],
+    "hintEn": "70% Nepheline Syenite + Spodumene, 22% clay, ~8% soluble Soda Ash, and ZERO added silica or colorants!",
+    "hintZh": "70% 霞石正长岩 + 锂辉石，搭配 22% 黏土与近 8% 水溶性纯碱，不含额外石英与着色剂！",
+    "explanationEn": "This iconic Cone 10 reduction Shino uses high alumina (22% clay + nepheline syenite), spodumene, and soluble soda ash with zero colorants. Early reduction traps carbon while thin edges flash warm orange-amber.",
+    "explanationZh": "经典的 Cone 10 还原焰志野釉：高铝高钠搭配水溶性纯碱（无任何着色剂），早期还原可在粘稠釉面捕集碳素，釉薄处则泛出温暖的火色橘红。",
+    "imageUrl": "https://i0.wp.com/lh3.googleusercontent.com/-ZmhK2idlnSA/U1l6z_LfrCI/AAAAAAACBbw/u2H58Nj47Qc/w624-h617-no/IMG_5540.JPG?resize=503%2C498&ssl=1",
+    "referenceUrl": "https://glazy.org/recipes/8892",
+    "sourceName": "Glazy #8892"
+  },
+  {
+    "id": "g12467",
+    "code": "GLAZY #12467",
+    "difficulty": "medium",
+    "nameEn": "Shaner's Oribe",
+    "nameZh": "沙纳高温织部绿釉 (Shaner's Oribe)",
+    "coneLabel": "Cone 9–10 (~1280–1300°C)",
+    "firing": "high",
+    "atmosphere": "both",
+    "colorId": "copper_green",
+    "colorSwatch": "#2F6E4E",
+    "distractorColors": [
+      "copper_red",
+      "turquoise_blue",
+      "celadon_green"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Custer Feldspar",
+        "nameZh": "钾长石 (Custer)",
+        "amount": 31.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 25.3,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 22.4,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "EP Kaolin",
+        "nameZh": "高岭土 (EPK)",
+        "amount": 12.5,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Talc",
+        "nameZh": "滑石",
+        "amount": 7.8,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Bone Ash",
+        "nameZh": "骨灰（磷酸钙）",
+        "amount": 1.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Black Copper Oxide",
+        "nameZh": "氧化铜（黑）",
+        "amount": 5.5,
         "isAdditive": true
       },
       {
@@ -1056,183 +1576,165 @@
         "isAdditive": true
       }
     ],
-    "hintEn": "Pure high-fire four-mineral base (Silica, Feldspar, Whiting, Kaolin) with zero frit and 2% Red Iron Oxide.",
-    "hintZh": "纯高温四大矿物（石英、长石、方解石、高岭土）零熔块配方，外加 2% 氧化铁红。",
-    "explanationEn": "With zero boron or frits, this balanced silica-feldspar-whiting-kaolin base requires Cone 10 high fire. Its 2% Red Iron Oxide reduces to ferrous iron in a gas kiln, yielding a clean, glassy celadon green.",
-    "explanationZh": "不含任何熔块的石英-钾长石-方解石-高岭土基础釉需 Cone 10 高温烧成；2% 氧化铁红在还原焰中还原成二价铁，呈现经典清透的青瓷绿。",
-    "imageUrl": "",
-    "referenceUrl": "https://www.nowwhatpotteryworks.com/post/glaze-recipes-cone-10",
-    "sourceName": "Now What Pottery Works"
+    "hintEn": "High-lime Cone 10 base loaded with a heavy 5.5% Black Copper Oxide—far more copper than a copper red!",
+    "hintZh": "高温石灰基础釉外加高达 5.5% 的氧化铜——远远超过铜红所需的微量铜！",
+    "explanationEn": "David Shaner's famous high-fire Oribe uses 5.5% black copper oxide in a high-calcium feldspar-whiting-silica base. Unlike trace-copper oxbloods (<0.5% Cu), this heavy copper load yields deep emerald Oribe green across oxidation and re-oxidized reduction firings.",
+    "explanationZh": "David Shaner 的经典高温织部绿：高钙长石基础釉配高达 5.5% 氧化铜（远高于铜红的 0.35%），在氧化及常见高温窑炉气氛中均可烧出浓郁深邃的翠绿色。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/67/l_12467.5a2784f9d586b.jpg",
+    "referenceUrl": "https://glazy.org/recipes/12467",
+    "sourceName": "Glazy #12467"
   },
   {
-    "id": "q14",
-    "code": "CLEAR-BLUE-C6",
-    "difficulty": "easy",
-    "nameEn": "Lakeside Clear Cobalt Blue",
-    "nameZh": "中温透明钴蓝釉",
-    "coneLabel": "Cone 6 (~1222°C)",
-    "firing": "mid",
-    "atmosphere": "oxidation",
-    "colorId": "cobalt_blue",
-    "colorSwatch": "#274E8C",
-    "distractorColors": [
-      "turquoise_blue",
-      "celadon_green",
-      "tenmoku_black"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "EPK Kaolin",
-        "nameZh": "高岭土 (EPK)",
-        "amount": 32.5,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Ferro Frit 3134",
-        "nameZh": "3134 硼钙熔块",
-        "amount": 27.5,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Silica",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 18.8,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Wollastonite",
-        "nameZh": "硅灰石",
-        "amount": 13.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Talc",
-        "nameZh": "滑石",
-        "amount": 5.8,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Cobalt Carbonate",
-        "nameZh": "碳酸钴",
-        "amount": 1.6,
-        "isAdditive": true
-      },
-      {
-        "nameEn": "Rutile",
-        "nameZh": "金红石",
-        "amount": 0.3,
-        "isAdditive": true
-      }
-    ],
-    "hintEn": "27.5% Frit 3134 points straight to Cone 6 oxidation, and 1.6% Cobalt Carbonate is a potent, unmistakable colorant.",
-    "hintZh": "27.5% 的 3134 熔块指向中温氧化焰，1.6% 的碳酸钴则是最直接的强力着色剂。",
-    "explanationEn": "27.5% Ferro Frit 3134 melts this kaolin-silica-wollastonite base at Cone 6 oxidation. Cobalt is the strongest blue ceramic colorant—1.6% Cobalt Carbonate produces a rich, translucent sapphire blue.",
-    "explanationZh": "27.5% 的 3134 硼钙熔块使基础釉在 Cone 6 氧化焰成熟；钴是着色力最强的蓝色氧化物，1.6% 碳酸钴烧出深邃通透的宝石蓝。",
-    "imageUrl": "",
-    "referenceUrl": "https://lakesidepottery.com/Pages/Glaze-recipes-at-Lakeside-Pottery.htm",
-    "sourceName": "Lakeside Pottery"
-  },
-  {
-    "id": "q15",
-    "code": "MAJOLICA-C6",
-    "difficulty": "easy",
-    "nameEn": "Cone 6 Opaque Zircopax White",
-    "nameZh": "中温硅酸锆乳白亮光釉",
-    "coneLabel": "Cone 6 (~1222°C)",
-    "firing": "mid",
-    "atmosphere": "oxidation",
+    "id": "g20716",
+    "code": "GLAZY #20716",
+    "difficulty": "medium",
+    "nameEn": "Nuka Wood Ash Glaze",
+    "nameZh": "传统高温糠白草木灰釉 (Nuka Ash)",
+    "coneLabel": "Cone 9–11 (~1280–1315°C)",
+    "firing": "high",
+    "atmosphere": "reduction",
     "colorId": "glossy_white",
     "colorSwatch": "#F4F1EA",
     "distractorColors": [
-      "glossy_clear",
-      "matte_white",
+      "tenmoku_black",
+      "copper_green",
       "shino_orange"
     ],
     "ingredients": [
       {
-        "nameEn": "Ferro Frit 3124",
-        "nameZh": "3124 硼钙熔块",
-        "amount": 35.9,
+        "nameEn": "Potash Feldspar",
+        "nameZh": "钾长石",
+        "amount": 40.0,
         "isAdditive": false
       },
       {
-        "nameEn": "Zircopax (Zirconium Silicate)",
-        "nameZh": "硅酸锆 (Zircopax)",
-        "amount": 22.0,
+        "nameEn": "Mixed Wood Ash",
+        "nameZh": "草木灰",
+        "amount": 33.3,
         "isAdditive": false
       },
       {
-        "nameEn": "Silica (Flint)",
+        "nameEn": "Silica (Quartz)",
         "nameZh": "石英（二氧化硅）",
-        "amount": 15.3,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Whiting (Calcium Carbonate)",
-        "nameZh": "方解石（碳酸钙）",
-        "amount": 14.8,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "EPK Kaolin",
-        "nameZh": "高岭土 (EPK)",
-        "amount": 8.1,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Custer Feldspar",
-        "nameZh": "钾长石 (Custer)",
-        "amount": 3.9,
+        "amount": 26.6,
         "isAdditive": false
       }
     ],
-    "hintEn": "Moderate Frit 3124 (~36%) + Whiting for Cone 6, loaded with 22% Zircopax and zero coloring oxides.",
-    "hintZh": "约 36% 熔块配 14.8% 方解石适合中温烧成，并含有高达 22% 的硅酸锆（无任何着色金属）。",
-    "explanationEn": "35.9% Frit 3124 with Whiting, Silica, and Kaolin targets Cone 6 oxidation—too little frit for Cone 04, too much boron for Cone 10. Heavy Zircopax (22%) turns the glossy base into a dense, bright opaque white.",
-    "explanationZh": "35.9% 的 3124 熔块搭配方解石与石英精准对应中温 Cone 6 氧化焰；高达 22% 的硅酸锆带来极强遮盖力，烧出洁白光亮的乳浊白釉。",
-    "imageUrl": "",
-    "referenceUrl": "https://www.lindaarbuckle.com/handouts/mid-range-glaze-recipes.htm",
-    "sourceName": "Linda Arbuckle Ceramics"
+    "hintEn": "A minimalist 3-ingredient Japanese tradition: 40% Feldspar + 33% Wood Ash + 27% Silica, with zero added metal oxides.",
+    "hintZh": "经典的日式三原料配方：40% 钾长石 + 33.3% 草木灰 + 26.6% 石英，不添加任何金属着色剂。",
+    "explanationEn": "Traditional Nuka glazes combine potash feldspar, high silica, and ~33% wood ash at Cone 9–11 reduction. High silica plus calcium/phosphorus from the wood ash creates liquid-liquid phase separation, turning the glaze milky white and opalescent.",
+    "explanationZh": "传统日式糠白釉以钾长石、高石英与三分之一草木灰在 Cone 9–11 还原焰烧成；高硅与灰分中的钙磷引发分相乳浊，烧出如米汤般温润的半透明乳白色。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/16/l_20716.601fcf2bd5028.jpg",
+    "referenceUrl": "https://glazy.org/recipes/20716",
+    "sourceName": "Glazy #20716"
   },
   {
-    "id": "q16",
-    "code": "GILLS-BLUE-04",
-    "difficulty": "easy",
-    "nameEn": "Gill's Low-Fire Blue",
-    "nameZh": "吉尔低温钴铜蓝釉 (Cone 04)",
-    "coneLabel": "Cone 04 (~1060°C)",
-    "firing": "low",
+    "id": "g26706",
+    "code": "GLAZY #26706",
+    "difficulty": "medium",
+    "nameEn": "John's Translucent Satin",
+    "nameZh": "中温硼镁半透缎光白釉",
+    "coneLabel": "Cone 6–7 (~1222–1240°C)",
+    "firing": "mid",
     "atmosphere": "oxidation",
-    "colorId": "cobalt_blue",
-    "colorSwatch": "#274E8C",
+    "colorId": "matte_white",
+    "colorSwatch": "#EAE4D8",
     "distractorColors": [
-      "copper_red",
-      "honey_amber",
-      "glossy_clear"
+      "glossy_clear",
+      "floating_blue",
+      "honey_amber"
     ],
     "ingredients": [
       {
-        "nameEn": "Ferro Frit 3110",
-        "nameZh": "3110 高钠熔块",
-        "amount": 76.9,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Silica (Flint)",
+        "nameEn": "Silica (Quartz)",
         "nameZh": "石英（二氧化硅）",
-        "amount": 10.1,
+        "amount": 30.0,
         "isAdditive": false
       },
       {
-        "nameEn": "EPK Kaolin",
-        "nameZh": "高岭土 (EPK)",
-        "amount": 7.2,
+        "nameEn": "Nepheline Syenite",
+        "nameZh": "霞石正长岩",
+        "amount": 25.0,
         "isAdditive": false
       },
       {
         "nameEn": "Gerstley Borate",
         "nameZh": "格斯特利硼酸盐",
-        "amount": 5.8,
+        "amount": 19.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Dolomite",
+        "nameZh": "白云石",
+        "amount": 11.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "EP Kaolin",
+        "nameZh": "高岭土 (EPK)",
+        "amount": 10.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Talc",
+        "nameZh": "滑石",
+        "amount": 5.0,
+        "isAdditive": false
+      }
+    ],
+    "hintEn": "19% Gerstley Borate sets the firing temperature to Cone 6, while 11% Dolomite + 5% Talc adds magnesium for a soft satin finish.",
+    "hintZh": "19% 格斯特利硼酸盐将温度拉至中温 Cone 6，11% 白云石加 5% 滑石共同引入氧化镁形成缎光白，无着色剂。",
+    "explanationEn": "19% Gerstley Borate provides the boron flux needed for Cone 6 oxidation. Combining 11% dolomite and 5% talc supplies enough MgO to produce a smooth, translucent satin-matte white without harsh crystallization.",
+    "explanationZh": "19% 格斯特利硼酸盐提供中温硼助熔；白云石与滑石双管齐下引入氧化镁，在 Cone 6 氧化焰中冷却析出细腻微晶，形成温润的半透明缎光白。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/06/l_26706.5c1867293795a.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/26706",
+    "sourceName": "Glazy #26706"
+  },
+  {
+    "id": "g8418",
+    "code": "GLAZY #8418",
+    "difficulty": "medium",
+    "nameEn": "Val's Turquoise",
+    "nameZh": "瓦尔中温孔雀蓝釉 (Val's Turquoise)",
+    "coneLabel": "Cone 5–6 (~1196–1222°C)",
+    "firing": "mid",
+    "atmosphere": "oxidation",
+    "colorId": "turquoise_blue",
+    "colorSwatch": "#2E8B8B",
+    "distractorColors": [
+      "copper_green",
+      "cobalt_blue",
+      "copper_red"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Custer Feldspar",
+        "nameZh": "钾长石 (Custer)",
+        "amount": 36.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 27.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Gerstley Borate",
+        "nameZh": "格斯特利硼酸盐",
+        "amount": 22.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 11.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Dolomite",
+        "nameZh": "白云石",
+        "amount": 4.0,
         "isAdditive": false
       },
       {
@@ -1242,189 +1744,145 @@
         "isAdditive": true
       },
       {
-        "nameEn": "Cobalt Carbonate",
-        "nameZh": "碳酸钴",
-        "amount": 0.3,
+        "nameEn": "Bentonite",
+        "nameZh": "膨润土",
+        "amount": 1.0,
         "isAdditive": true
       }
     ],
-    "hintEn": "Over 76% Frit 3110 + 5.8% Gerstley Borate means Low-Fire Oxidation, colored by Copper + Cobalt.",
-    "hintZh": "76.9% 的 3110 高钠熔块配 5.8% 硼酸盐属于典型低温氧化釉，外加碳酸铜与碳酸钴呈色。",
-    "explanationEn": "Nearly 83% combined Frit 3110 and Gerstley Borate matures cleanly at Cone 04 oxidation. The high-sodium alkaline base shifts copper toward blue, and 0.3% Cobalt Carbonate deepens it into a vivid transparent blue.",
-    "explanationZh": "高达 76.9% 的 3110 熔块与 5.8% 格斯特利硼酸盐在低温 Cone 04 氧化焰充分熔融；高钠碱釉让 3% 碳酸铜偏蓝，再叠加强力的 0.3% 碳酸钴，呈现通透亮丽的蓝色。",
-    "imageUrl": "",
-    "referenceUrl": "https://www.lindaarbuckle.com/handouts/lowfire-glaze-recipes.htm",
-    "sourceName": "Linda Arbuckle Ceramics"
+    "hintEn": "22% Gerstley Borate (mid-fire) with ZERO Kaolin (low alumina!) and 3% Copper Carbonate in oxidation.",
+    "hintZh": "22% 格斯特利硼酸盐（中温）搭配零高岭土（极低氧化铝），再外加 3% 碳酸铜！",
+    "explanationEn": "22% Gerstley Borate fluxes this clay-free base at Cone 5–6 oxidation. Because there is zero kaolin (very low alumina) and high alkali/boron flux, 3% copper carbonate shifts from green into vibrant turquoise blue.",
+    "explanationZh": "22% 格斯特利硼酸盐锁定中温 Cone 5–6 氧化焰；配方不含高岭土（低铝高碱硼环境），促使 3% 碳酸铜由绿转青，烧出迷人的孔雀蓝。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/18/l_8418.58c897ef05cfb.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/8418",
+    "sourceName": "Glazy #8418"
   },
   {
-    "id": "q17",
-    "code": "CANDACE-BLACK",
-    "difficulty": "easy",
-    "nameEn": "Candace Glossy Black",
-    "nameZh": "坎迪斯高温亮黑釉",
-    "coneLabel": "Cone 10 (~1300°C)",
-    "firing": "high",
+    "id": "g96763",
+    "code": "GLAZY #96763",
+    "difficulty": "medium",
+    "nameEn": "NR Ghost White",
+    "nameZh": "中温幽灵乳白亮光釉 (NR Ghost White)",
+    "coneLabel": "Cone 6 (~1222°C)",
+    "firing": "mid",
     "atmosphere": "both",
-    "colorId": "tenmoku_black",
-    "colorSwatch": "#2B1D17",
+    "colorId": "glossy_white",
+    "colorSwatch": "#F4F1EA",
     "distractorColors": [
-      "celadon_green",
-      "cobalt_blue",
-      "iron_red"
+      "glossy_clear",
+      "matte_white",
+      "celadon_green"
     ],
     "ingredients": [
       {
-        "nameEn": "F-4 Soda Feldspar",
-        "nameZh": "钠长石 (F-4)",
-        "amount": 65.0,
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 26.0,
         "isAdditive": false
       },
       {
-        "nameEn": "Silica (Quartz)",
-        "nameZh": "石英（二氧化硅）",
+        "nameEn": "Kaolin (Halloysite)",
+        "nameZh": "高岭土（埃洛石）",
+        "amount": 25.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Ferro Frit 3134",
+        "nameZh": "3134 硼钙熔块",
         "amount": 20.0,
         "isAdditive": false
       },
       {
         "nameEn": "Dolomite",
         "nameZh": "白云石",
-        "amount": 5.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Whiting (Calcium Carbonate)",
-        "nameZh": "方解石（碳酸钙）",
-        "amount": 5.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Kaolin",
-        "nameZh": "高岭土",
-        "amount": 5.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Red Iron Oxide",
-        "nameZh": "氧化铁红",
-        "amount": 8.0,
-        "isAdditive": true
-      },
-      {
-        "nameEn": "Cobalt Carbonate",
-        "nameZh": "碳酸钴",
-        "amount": 2.0,
-        "isAdditive": true
-      }
-    ],
-    "hintEn": "Zero-frit high-feldspar Cone 10 base saturated with 8% Red Iron Oxide + 2% Cobalt Carbonate—fires jet black in any atmosphere!",
-    "hintZh": "无熔块高长石高温配方，外加 8% 氧化铁红 + 2% 碳酸钴——无论哪种窑炉气氛都能烧出漆黑亮釉！",
-    "explanationEn": "65% feldspar + 20% silica with no boron requires Cone 10 heat. Combining 8% iron oxide with 2% cobalt carbonate creates a dense, reliable jet-black glaze that works equally well in oxidation or reduction.",
-    "explanationZh": "65% 钠长石配 20% 石英且无硼熔块，需 Cone 10 高温烧成；8% 氧化铁叠加 2% 碳酸钴强力吸光，在氧化焰与还原焰下都能烧出稳定的乌黑亮光釉。",
-    "imageUrl": "",
-    "referenceUrl": "https://ceramicartsnetwork.org/docs/default-source/shop-downloads/shop-book-excerpts/high_fire_glazes_excerpt.pdf",
-    "sourceName": "Ceramic Arts Network"
-  },
-  {
-    "id": "q03",
-    "code": "G2571A",
-    "difficulty": "medium",
-    "nameEn": "Cone 10 Silky Dolomite Matte",
-    "nameZh": "高温丝滑白云石哑光釉",
-    "coneLabel": "Cone 10 (~1300°C)",
-    "firing": "high",
-    "atmosphere": "reduction",
-    "colorId": "matte_white",
-    "colorSwatch": "#EAE4D8",
-    "distractorColors": [
-      "glossy_clear",
-      "celadon_green",
-      "floating_blue"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Custer Feldspar",
-        "nameZh": "钾长石 (Custer)",
-        "amount": 28.5,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "EPK Kaolin",
-        "nameZh": "高岭土 (EPK)",
-        "amount": 28.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Dolomite",
-        "nameZh": "白云石",
-        "amount": 19.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Silica",
-        "nameZh": "石英（二氧化硅）",
         "amount": 15.0,
         "isAdditive": false
       },
       {
-        "nameEn": "Wollastonite",
-        "nameZh": "硅灰石",
-        "amount": 5.5,
+        "nameEn": "Custer Feldspar",
+        "nameZh": "钾长石 (Custer)",
+        "amount": 14.0,
         "isAdditive": false
       },
       {
-        "nameEn": "Gerstley Borate",
-        "nameZh": "格斯特利硼酸盐",
+        "nameEn": "Zircopax (Zirconium Silicate)",
+        "nameZh": "硅酸锆 (Zircopax)",
+        "amount": 10.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Zinc Oxide",
+        "nameZh": "氧化锌",
         "amount": 4.0,
-        "isAdditive": false
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 2.0,
+        "isAdditive": true
       }
     ],
-    "hintEn": "High kaolin (28%), 19% dolomite (magnesia), and only 4% Gerstley Borate—no colorants added.",
-    "hintZh": "高岭土（28%）与白云石（19%）占比高，硼助熔剂仅 4%，且未添加着色剂。",
-    "explanationEn": "High alumina from 28% kaolin and refractory MgO/CaO from 19% dolomite require Cone 10R firing. Without colorants, the magnesia-rich melt cools into a buttery, silky matte white/cream surface.",
-    "explanationZh": "高达 28% 的高岭土与 19% 的白云石决定了它需要 Cone 10 高温还原烧成；未加着色剂时，镁质微晶析出形成温润丝滑的哑光白/米白釉面。",
-    "imageUrl": "https://s3-us-west-2.amazonaws.com/reference/images/pictures/cecvywoxyl.jpg",
-    "referenceUrl": "https://digitalfire.com/recipe/g2571a",
-    "sourceName": "Digitalfire"
+    "hintEn": "20% Frit 3134 (Cone 6) + ultra-white kaolin + 10% Zircopax and 4% Zinc Oxide, with zero coloring oxides.",
+    "hintZh": "20% 的 3134 熔块（中温）配高纯白高岭土、10% 硅酸锆与 4% 氧化锌，无着色金属氧化物。",
+    "explanationEn": "20% Ferro Frit 3134 brings this base to Cone 6 (working in both oxidation and reduction). 10% Zircopax plus 4% Zinc Oxide creates bright, opaque white opacity with crisp gloss.",
+    "explanationZh": "20% 的 3134 硼钙熔块使其在 Cone 6 氧化与还原焰中皆可成熟；10% 硅酸锆搭配 4% 氧化锌增强乳浊与光泽，烧成洁净亮白的乳浊白釉。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/63/l_96763.5fa0f73c49ce8.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/96763",
+    "sourceName": "Glazy #96763"
   },
   {
-    "id": "q04",
-    "code": "G2826R",
+    "id": "g10684",
+    "code": "GLAZY #10684",
     "difficulty": "medium",
-    "nameEn": "Floating Blue (Original)",
-    "nameZh": "经典浮蓝釉（原版）",
-    "coneLabel": "Cone 5–6 (~1200–1222°C)",
+    "nameEn": "Cone 6 Floating Blue",
+    "nameZh": "经典中温浮蓝窑变釉 (Floating Blue)",
+    "coneLabel": "Cone 6 (~1222°C)",
     "firing": "mid",
     "atmosphere": "oxidation",
     "colorId": "floating_blue",
     "colorSwatch": "#3B6487",
     "distractorColors": [
+      "cobalt_blue",
       "turquoise_blue",
-      "tenmoku_black",
-      "celadon_green"
+      "honey_amber"
     ],
     "ingredients": [
       {
         "nameEn": "Nepheline Syenite",
         "nameZh": "霞石正长岩",
-        "amount": 47.9,
+        "amount": 45.2,
         "isAdditive": false
       },
       {
         "nameEn": "Gerstley Borate",
         "nameZh": "格斯特利硼酸盐",
-        "amount": 27.0,
+        "amount": 24.5,
         "isAdditive": false
       },
       {
-        "nameEn": "Silica",
+        "nameEn": "Silica (Quartz)",
         "nameZh": "石英（二氧化硅）",
-        "amount": 20.3,
+        "amount": 18.9,
         "isAdditive": false
       },
       {
-        "nameEn": "EPK Kaolin",
+        "nameEn": "EP Kaolin",
         "nameZh": "高岭土 (EPK)",
-        "amount": 5.5,
+        "amount": 5.7,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 3.8,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Talc",
+        "nameZh": "滑石",
+        "amount": 1.9,
         "isAdditive": false
       },
       {
@@ -1434,109 +1892,319 @@
         "isAdditive": true
       },
       {
+        "nameEn": "Bentonite",
+        "nameZh": "膨润土",
+        "amount": 2.0,
+        "isAdditive": true
+      },
+      {
         "nameEn": "Red Iron Oxide",
         "nameZh": "氧化铁红",
         "amount": 2.0,
         "isAdditive": true
       },
       {
-        "nameEn": "Cobalt Oxide",
-        "nameZh": "氧化钴",
+        "nameEn": "Cobalt Carbonate",
+        "nameZh": "碳酸钴",
         "amount": 1.0,
         "isAdditive": true
       }
     ],
-    "hintEn": "Classic ~50:30:20 Nepheline/Gerstley Borate/Silica base with the iconic trio: 4% Rutile + 2% Iron + 1% Cobalt.",
-    "hintZh": "经典的霞石/硼酸盐/石英 50:30:20 中温基础釉，搭配 4% 金红石 + 2% 铁红 + 1% 氧化钴。",
-    "explanationEn": "27% Gerstley Borate brings the melting temperature down to Cone 5–6 oxidation. Rutile triggers titanium crystallization and phase separation, making the cobalt and iron 'float' into variegated blue rivulets.",
-    "explanationZh": "27% 格斯特利硼酸盐提供充足硼助熔剂，使其在 Cone 5–6 氧化焰成熟；金红石与氧化钴、氧化铁协同发生分相与微晶析出，形成流动感极强的窑变浮蓝。",
-    "imageUrl": "https://s3-us-west-2.amazonaws.com/reference/images/pictures/tocgemaboj.jpg",
-    "referenceUrl": "https://digitalfire.com/recipe/g2826r",
-    "sourceName": "Digitalfire"
+    "hintEn": "24.5% Gerstley Borate + the iconic Cone 6 trio: 4% Rutile + 2% Red Iron Oxide + 1% Cobalt Carbonate.",
+    "hintZh": "24.5% 格斯特利硼酸盐搭配中温最具标志性的着色组合：4% 金红石 + 2% 氧化铁红 + 1% 碳酸钴！",
+    "explanationEn": "One of the most famous Cone 6 oxidation glazes in ceramics. High boron from 24.5% Gerstley Borate interacts with 4% rutile, 2% iron, and 1% cobalt to phase-separate into variegated streams of misty floating blue over amber-brown breaks.",
+    "explanationZh": "电窑中温界最负盛名的配方之一：24.5% 格斯特利硼酸盐提供高硼分相环境，与金红石、铁红、碳酸钴协同析出如云雾流淌般的蓝褐窑变浮蓝。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/84/l_10684.59ccbbd9c49f6.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/10684",
+    "sourceName": "Glazy #10684"
   },
   {
-    "id": "q05",
-    "code": "G2826X",
+    "id": "g59721",
+    "code": "GLAZY #59721",
     "difficulty": "medium",
-    "nameEn": "Randy's Red (Iron Red)",
-    "nameZh": "兰迪铁红釉",
-    "coneLabel": "Cone 5–6 (~1196–1222°C)",
+    "nameEn": "Perfect Satin Black",
+    "nameZh": "中温丝滑缎黑釉 (Perfect Satin Black)",
+    "coneLabel": "Cone 6 (~1222°C)",
     "firing": "mid",
     "atmosphere": "oxidation",
-    "colorId": "iron_red",
-    "colorSwatch": "#8F3124",
+    "colorId": "tenmoku_black",
+    "colorSwatch": "#2B1D17",
     "distractorColors": [
-      "tenmoku_black",
-      "raspberry_red",
+      "cobalt_blue",
+      "iron_red",
       "honey_amber"
     ],
     "ingredients": [
       {
+        "nameEn": "Nepheline Syenite",
+        "nameZh": "霞石正长岩",
+        "amount": 43.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "EP Kaolin",
+        "nameZh": "高岭土 (EPK)",
+        "amount": 16.0,
+        "isAdditive": false
+      },
+      {
         "nameEn": "Gerstley Borate",
         "nameZh": "格斯特利硼酸盐",
-        "amount": 31.7,
+        "amount": 12.0,
         "isAdditive": false
       },
       {
-        "nameEn": "Silica",
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 10.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
         "nameZh": "石英（二氧化硅）",
-        "amount": 29.7,
+        "amount": 9.0,
         "isAdditive": false
       },
       {
-        "nameEn": "F-4 Feldspar",
-        "nameZh": "钠长石 (F-4)",
-        "amount": 19.8,
+        "nameEn": "Red Iron Oxide",
+        "nameZh": "氧化铁红",
+        "amount": 8.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Cobalt Carbonate",
+        "nameZh": "碳酸钴",
+        "amount": 2.0,
+        "isAdditive": false
+      }
+    ],
+    "hintEn": "12% Gerstley Borate + 43% Nepheline Syenite matures at Cone 6, heavily saturated with 8% Red Iron Oxide + 2% Cobalt Carbonate.",
+    "hintZh": "12% 格斯特利硼酸盐与 43% 霞石正长岩定位于中温，并以 8% 氧化铁红 + 2% 碳酸钴双强着色剂深度饱和。",
+    "explanationEn": "12% Gerstley Borate and 43% Nepheline Syenite bring this low-silica base to a satin finish at Cone 6 oxidation. Pairing 8% red iron oxide with 2% cobalt carbonate cancels out brown/blue casts to form a deep, velvety opaque black.",
+    "explanationZh": "12% 格斯特利硼酸盐与高霞石正长岩在 Cone 6 氧化焰呈细腻缎光；8% 氧化铁红配 2% 碳酸钴在深色区间相互中和，烧出纯正厚重的丝绒黑。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/21/l_59721.5e488ad11d694.jpg",
+    "referenceUrl": "https://glazy.org/recipes/59721",
+    "sourceName": "Glazy #59721"
+  },
+  {
+    "id": "g728454",
+    "code": "GLAZY #728454",
+    "difficulty": "medium",
+    "nameEn": "Katz-Burke Matte Spotted Green",
+    "nameZh": "中温斑点铜绿哑光釉 (Spotted Green)",
+    "coneLabel": "Cone 6 (~1222°C)",
+    "firing": "mid",
+    "atmosphere": "oxidation",
+    "colorId": "copper_green",
+    "colorSwatch": "#2F6E4E",
+    "distractorColors": [
+      "turquoise_blue",
+      "celadon_green",
+      "floating_blue"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "EP Kaolin",
+        "nameZh": "高岭土 (EPK)",
+        "amount": 29.23,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Ferro Frit 3124",
+        "nameZh": "3124 硼钙熔块",
+        "amount": 22.56,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Nepheline Syenite",
+        "nameZh": "霞石正长岩",
+        "amount": 20.37,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 17.1,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 10.74,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Rutile",
+        "nameZh": "金红石",
+        "amount": 4.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Copper Carbonate",
+        "nameZh": "碳酸铜",
+        "amount": 2.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "22.6% Frit 3124 + high Kaolin (29%) + Whiting (17%) makes a Cone 6 alumina-calcium matte, colored by 2% Copper + 4% Rutile.",
+    "hintZh": "22.6% 的 3124 熔块配高岭土（29%）形成中温高铝哑光基釉，外加 2% 碳酸铜与 4% 金红石。",
+    "explanationEn": "22.6% Ferro Frit 3124 melts this high-kaolin, calcium-rich matte base at Cone 6 oxidation. Because alumina is high (unlike clay-free alkaline turquoise), 2% copper carbonate fires green while 4% rutile introduces warm speckled mottling.",
+    "explanationZh": "22.6% 的 3124 熔块与 29% 高岭土形成 Cone 6 氧化焰高铝哑光；在高铝环境下，2% 碳酸铜呈现经典铜绿，4% 金红石增添自然斑点纹理。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/54/l_728454.69415bec4b940.jpg",
+    "referenceUrl": "https://glazy.org/recipes/728454",
+    "sourceName": "Glazy #728454"
+  },
+  {
+    "id": "g336723",
+    "code": "GLAZY #336723",
+    "difficulty": "medium",
+    "nameEn": "Oxidizing Tenmoku",
+    "nameZh": "中温电窑氧化天目釉 (Oxidizing Tenmoku)",
+    "coneLabel": "Cone 5–7 (~1196–1240°C)",
+    "firing": "mid",
+    "atmosphere": "oxidation",
+    "colorId": "tenmoku_black",
+    "colorSwatch": "#2B1D17",
+    "distractorColors": [
+      "honey_amber",
+      "iron_red",
+      "celadon_green"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 34.2,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Ferro Frit 3134",
+        "nameZh": "3134 硼钙熔块",
+        "amount": 23.1,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Ball Clay",
+        "nameZh": "球土 (Ball Clay)",
+        "amount": 17.8,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Nepheline Syenite",
+        "nameZh": "霞石正长岩",
+        "amount": 16.6,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Wollastonite",
+        "nameZh": "硅灰石",
+        "amount": 6.3,
         "isAdditive": false
       },
       {
         "nameEn": "Talc",
         "nameZh": "滑石",
-        "amount": 13.9,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Kaolin",
-        "nameZh": "高岭土",
-        "amount": 5.0,
+        "amount": 2.1,
         "isAdditive": false
       },
       {
         "nameEn": "Red Iron Oxide",
         "nameZh": "氧化铁红",
-        "amount": 15.0,
+        "amount": 10.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "23% Frit 3134 puts this in Cone 6 oxidation, and a whopping 10% Red Iron Oxide saturates the glossy clear base.",
+    "hintZh": "23% 的 3134 熔块锁定中温 Cone 6 氧化焰，外加高达 10% 的氧化铁红使亮光基釉彻底黑化！",
+    "explanationEn": "With 23.1% Ferro Frit 3134, this glossy silica-rich base matures at Cone 6 oxidation. Loading 10% red iron oxide creates a deep, glossy dark-black Tenmoku that breaks rich amber-brown over edges and texture—even without a gas reduction kiln.",
+    "explanationZh": "23.1% 的 3134 熔块将其成熟温度定在 Cone 6 氧化焰；高达 10% 的氧化铁红在电窑氧化气氛中也能烧出厚处漆黑亮泽、棱角泛琥珀褐的天目效果。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/23/l_336723.645a0845da8dc.jpg",
+    "referenceUrl": "https://glazy.org/recipes/336723",
+    "sourceName": "Glazy #336723"
+  },
+  {
+    "id": "g57741",
+    "code": "GLAZY #57741",
+    "difficulty": "medium",
+    "nameEn": "Zakin Taberg Emerald Green",
+    "nameZh": "低温翡翠铜绿缎光釉 (Emerald Green)",
+    "coneLabel": "Cone 04 (~1060°C)",
+    "firing": "low",
+    "atmosphere": "oxidation",
+    "colorId": "copper_green",
+    "colorSwatch": "#2F6E4E",
+    "distractorColors": [
+      "turquoise_blue",
+      "copper_red",
+      "celadon_green"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Ferro Frit 3124",
+        "nameZh": "3124 硼钙熔块",
+        "amount": 51.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Gerstley Borate",
+        "nameZh": "格斯特利硼酸盐",
+        "amount": 28.6,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 12.2,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Ball Clay",
+        "nameZh": "球土 (Ball Clay)",
+        "amount": 6.1,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Zinc Oxide",
+        "nameZh": "氧化锌",
+        "amount": 2.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Copper Carbonate",
+        "nameZh": "碳酸铜",
+        "amount": 2.0,
         "isAdditive": true
       },
       {
-        "nameEn": "Bentonite",
-        "nameZh": "膨润土",
+        "nameEn": "Titanium Dioxide",
+        "nameZh": "二氧化钛",
         "amount": 2.0,
         "isAdditive": true
       }
     ],
-    "hintEn": "Over 31% Gerstley Borate + 13.9% Talc, saturated with a massive 15% Red Iron Oxide!",
-    "hintZh": "含 31.7% 格斯特利硼酸盐与 13.9% 滑石，并超饱和加入了高达 15% 的氧化铁红！",
-    "explanationEn": "High boron (31.7% Gerstley Borate) melts this glaze cleanly at Cone 5–6 oxidation. The 15% red iron oxide oversaturates the fluid magnesium-bearing melt, precipitating red hematite/iron-silicate crystals on cooling.",
-    "explanationZh": "高硼配方适合中温 Cone 5–6 氧化烧成；15% 过饱和氧化铁在含镁的流动釉熔体冷却时析出铁红结晶网，呈现浓烈的铁红/柿红色。",
-    "imageUrl": "https://s3-us-west-2.amazonaws.com/reference/images/glossary/zanpipecum.jpg",
-    "referenceUrl": "https://digitalfire.com/recipe/g2826x",
-    "sourceName": "Digitalfire"
+    "hintEn": "Almost 80% combined Frit 3124 (51%) + Gerstley Borate (28.6%) melts at earthenware heat; 2% Copper in a boron-calcium base stays emerald green.",
+    "hintZh": "合计近 80% 的 3124 硼钙熔块与格斯特利硼酸盐锁定低温；在钙硼体系（非高钠 3110）中，2% 碳酸铜呈现翠绿而非孔雀蓝。",
+    "explanationEn": "51% Ferro Frit 3124 plus 28.6% Gerstley Borate creates a high-boron Cone 04 oxidation base. Unlike high-sodium Frit 3110, this calcium-boron chemistry keeps 2% copper carbonate a rich emerald green, softened to satin by 2% titanium dioxide.",
+    "explanationZh": "51% 3124 熔块加 28.6% 格斯特利硼酸盐在低温 Cone 04 氧化焰充分熔融；钙硼基釉让 2% 碳酸铜呈现鲜亮的翡翠铜绿，2% 二氧化钛则赋予细腻缎光。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/41/l_57741.5e30cac7db6bb.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/57741",
+    "sourceName": "Glazy #57741"
   },
   {
-    "id": "q06",
-    "code": "PETES-RED",
-    "difficulty": "medium",
+    "id": "g17547",
+    "code": "GLAZY #17547",
+    "difficulty": "hard",
     "nameEn": "Pete's Red (Oxblood Copper Red)",
-    "nameZh": "经典高温铜红 / 郎窑红 (Pete's Red)",
+    "nameZh": "皮特高温铜红 / 郎窑红 (Pete's Red)",
     "coneLabel": "Cone 10 (~1300°C)",
     "firing": "high",
     "atmosphere": "reduction",
     "colorId": "copper_red",
     "colorSwatch": "#8C1D24",
     "distractorColors": [
-      "turquoise_blue",
-      "celadon_green",
-      "iron_red"
+      "copper_green",
+      "iron_red",
+      "raspberry_red"
     ],
     "ingredients": [
       {
@@ -1576,895 +2244,121 @@
         "isAdditive": true
       }
     ],
-    "hintEn": "High feldspar (73.8%) + a tiny 0.35% Copper Carbonate paired with 1% Tin Oxide—what does trace copper become when oxygen is stripped?",
-    "hintZh": "高比例钾长石（73.8%）搭配仅 0.35% 的微量碳酸铜与 1% 氧化锡——微量铜在缺氧气氛下会变成什么传奇釉色？",
-    "explanationEn": "Published in John Britt's Cone 10 Glazes, this minimalist oxblood recipe uses only 0.35% copper carbonate with 1% tin oxide (which aids reduction). In Cone 10 reduction, colloidal copper forms a rich oxblood red—whereas in oxidation it would fire pale green.",
-    "explanationZh": "收录于 John Britt 高温釉经典著作的极简铜红配方：仅需 0.35% 微量碳酸铜配 1% 氧化锡助还原，在 Cone 10 高温还原焰中生成胶体铜粒子，呈现浓郁的郎窑红/牛血红（若在氧化焰则会烧成淡绿色）。",
-    "imageUrl": "https://keramoslab.com.br/colecao/k-11.jpg",
-    "referenceUrl": "https://www.scribd.com/document/969070692/Print-Recipes-Glazy",
-    "sourceName": "John Britt / Glazy"
+    "hintEn": "73.8% Potash Feldspar + 10.2% Gerstley Borate (don't get fooled into Cone 6!) + trace 0.35% Copper Carbonate + 1% Tin Oxide.",
+    "hintZh": "73.8% 钾长石配 10.2% 格斯特利硼酸盐（助铜红呈色而非低温），外加仅 0.35% 微量碳酸铜与 1% 氧化锡！",
+    "explanationEn": "A legendary Cone 10 reduction oxblood glaze! The 10.2% Gerstley Borate provides boron to aid colloidal copper development rather than lowering firing to Cone 6. In reduction, trace 0.35% copper carbonate with 1% tin oxide flashes deep oxblood red.",
+    "explanationZh": "极负盛名的高温 Cone 10 还原焰郎窑红配方：10.2% 格斯特利硼酸盐辅助胶体铜呈色，仅 0.35% 微量碳酸铜搭配 1% 氧化锡助还原，在还原焰中烧出浓艳牛血红（氧化焰则发淡绿）。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/47/l_17547.5aa4aaf3cbf34.jpg",
+    "referenceUrl": "https://glazy.org/recipes/17547",
+    "sourceName": "Glazy #17547"
   },
   {
-    "id": "q07",
-    "code": "MD-SHINO",
-    "difficulty": "medium",
-    "nameEn": "Malcolm Davis Shino",
-    "nameZh": "马尔科姆·戴维斯志野釉 (Carbon-Trap Shino)",
-    "coneLabel": "Cone 10 (~1300°C)",
-    "firing": "high",
-    "atmosphere": "reduction",
-    "colorId": "shino_orange",
-    "colorSwatch": "#C96D3B",
-    "distractorColors": [
-      "matte_white",
-      "celadon_green",
-      "glossy_clear"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Nepheline Syenite",
-        "nameZh": "霞石正长岩",
-        "amount": 40.9,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "EPK Kaolin",
-        "nameZh": "高岭土 (EPK)",
-        "amount": 18.2,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Soda Ash (Sodium Carbonate)",
-        "nameZh": "纯碱（碳酸钠）",
-        "amount": 17.3,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Kentucky Ball Clay (OM4)",
-        "nameZh": "球土 (OM4)",
-        "amount": 13.8,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Kona F-4 Soda Feldspar",
-        "nameZh": "钠长石 (F-4)",
-        "amount": 9.8,
-        "isAdditive": false
-      }
-    ],
-    "hintEn": "High Nepheline Syenite + 32% total clay (Kaolin + Ball Clay) + a huge 17.3% soluble Soda Ash—zero silica and zero colorants!",
-    "hintZh": "高霞石正长岩 + 32% 高岭土/球土 + 高达 17.3% 的水溶性纯碱，不含额外石英与着色氧化物！",
-    "explanationEn": "This iconic high-alumina, high-sodium Cone 10 reduction Shino contains zero added colorants. Early reduction traps free carbon in the viscous clay-rich melt (turning areas charcoal black), while soluble soda ash migrating to the surface flashes warm orange-amber.",
-    "explanationZh": "极具代表性的高铝高钠高温志野釉，不含任何着色剂：17.3% 水溶性纯碱在干燥时析出表面，在 Cone 10 早期还原焰中捕集碳素形成碳黑纹理，釉薄处则泛出温暖的火色橘红。",
-    "imageUrl": "",
-    "referenceUrl": "https://ceramicartsnetwork.org/ceramic-recipes/recipe/Malcolm-Davis-Shino-Glaze-142738",
-    "sourceName": "Ceramic Arts Network"
-  },
-  {
-    "id": "q08",
-    "code": "G2934",
-    "difficulty": "medium",
-    "nameEn": "Cone 6 Magnesia Matte Base",
-    "nameZh": "中温镁质哑光基础釉",
-    "coneLabel": "Cone 6 (~1222°C)",
-    "firing": "mid",
-    "atmosphere": "oxidation",
-    "colorId": "matte_white",
-    "colorSwatch": "#EAE4D8",
-    "distractorColors": [
-      "glossy_clear",
-      "floating_blue",
-      "honey_amber"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Silica",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 26.9,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Dolomite",
-        "nameZh": "白云石",
-        "amount": 23.5,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "EP Kaolin",
-        "nameZh": "高岭土 (EPK)",
-        "amount": 18.3,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Ferro Frit 3124",
-        "nameZh": "3124 硼钙熔块",
-        "amount": 17.4,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Calcined Kaolin",
-        "nameZh": "煅烧高岭土",
-        "amount": 13.9,
-        "isAdditive": false
-      }
-    ],
-    "hintEn": "Moderate Boron Frit (17.4%) + high Dolomite (23.5%) + over 32% total kaolin, with zero colorants.",
-    "hintZh": "中等比例 3124 熔块（17.4%）配高比例白云石（23.5%）与 32% 高岭土，无任何着色剂。",
-    "explanationEn": "17.4% Ferro Frit 3124 brings this magnesia-rich recipe down to Cone 6 oxidation. High Dolomite (23.5%) supplies MgO that crystallizes on cooling into a durable, silky matte white surface.",
-    "explanationZh": "17.4% 的 3124 熔块将其烧成温度拉低至 Cone 6 氧化焰；23.5% 白云石引入氧化镁，在冷却时析出微晶，形成细腻耐磨的丝滑哑光白。",
-    "imageUrl": "https://s3-us-west-2.amazonaws.com/reference/images/pictures/bavruhucad.jpg",
-    "referenceUrl": "https://digitalfire.com/recipe/g2934",
-    "sourceName": "Digitalfire"
-  },
-  {
-    "id": "q18",
-    "code": "SHANER-ORIBE",
-    "difficulty": "medium",
-    "nameEn": "Shaner Oribe Green",
-    "nameZh": "沙纳高温织部绿釉 (Shaner Oribe)",
-    "coneLabel": "Cone 9–10 (~1280–1300°C)",
-    "firing": "high",
-    "atmosphere": "reduction",
-    "colorId": "copper_green",
-    "colorSwatch": "#2F6E4E",
-    "distractorColors": [
-      "copper_red",
-      "turquoise_blue",
-      "celadon_green"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Custer Feldspar",
-        "nameZh": "钾长石 (Custer)",
-        "amount": 30.9,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Silica (Quartz)",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 25.3,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Whiting (Calcium Carbonate)",
-        "nameZh": "方解石（碳酸钙）",
-        "amount": 22.4,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "EPK Kaolin",
-        "nameZh": "高岭土 (EPK)",
-        "amount": 12.6,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Talc",
-        "nameZh": "滑石",
-        "amount": 7.8,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Bone Ash",
-        "nameZh": "骨灰（磷酸钙）",
-        "amount": 1.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Copper Carbonate",
-        "nameZh": "碳酸铜",
-        "amount": 5.5,
-        "isAdditive": true
-      },
-      {
-        "nameEn": "Bentonite",
-        "nameZh": "膨润土",
-        "amount": 3.2,
-        "isAdditive": true
-      }
-    ],
-    "hintEn": "High-calcium Cone 10 base (22% Whiting + 7.8% Talc) with a heavy 5.5% Copper Carbonate—much too much copper for oxblood red!",
-    "hintZh": "高钙高温基础釉（22% 方解石 + 7.8% 滑石）加入高达 5.5% 的碳酸铜——铜含量远超铜红的微量区间！",
-    "explanationEn": "Unlike trace-copper oxblood (<0.5% Cu), David Shaner's classic Oribe uses 5.5% Copper Carbonate in a high-calcium Cone 9–10 base. Even in reduction, heavy copper saturation yields a deep, lush dark Oribe green.",
-    "explanationZh": "与仅用微量铜（<0.5%）烧铜红不同，沙纳织部釉在高温高钙基础釉中加入高达 5.5% 碳酸铜，即使在 Cone 9–10 还原焰下仍呈现浓翠深沉的经典织部绿。",
-    "imageUrl": "",
-    "referenceUrl": "https://claybucket.com/recipes/high-fire-glazes/shaner-oribe/",
-    "sourceName": "The Claybucket (IUS Ceramics)"
-  },
-  {
-    "id": "q19",
-    "code": "WAXY-WHITE-10",
-    "difficulty": "medium",
-    "nameEn": "Cone 10 Waxy Dolomite-Talc White",
-    "nameZh": "高温蜡质哑光白釉 (Waxy White)",
-    "coneLabel": "Cone 10 (~1300°C)",
-    "firing": "high",
-    "atmosphere": "reduction",
-    "colorId": "matte_white",
-    "colorSwatch": "#EAE4D8",
-    "distractorColors": [
-      "glossy_clear",
-      "glossy_white",
-      "shino_orange"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Custer Feldspar",
-        "nameZh": "钾长石 (Custer)",
-        "amount": 40.2,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Silica (Quartz)",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 19.6,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Talc",
-        "nameZh": "滑石",
-        "amount": 14.7,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Gerstley Borate",
-        "nameZh": "格斯特利硼酸盐",
-        "amount": 11.7,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Dolomite",
-        "nameZh": "白云石",
-        "amount": 6.8,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "EPK Kaolin",
-        "nameZh": "高岭土 (EPK)",
-        "amount": 5.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Bentonite",
-        "nameZh": "膨润土",
-        "amount": 2.0,
-        "isAdditive": false
-      }
-    ],
-    "hintEn": "Over 21% combined Talc + Dolomite (heavy MgO!) with zero colorants—needs full Cone 10 heat to smooth into a waxy satin.",
-    "hintZh": "滑石（14.7%）与白云石（6.8%）合计超 21% 的高镁配方，不含着色剂，需足温 Cone 10 才能烧出温润蜡感。",
-    "explanationEn": "Even with 11.7% Gerstley Borate as a melt helper, 21.5% combined Talc and Dolomite makes this melt refractory and magnesium-rich—demanding Cone 10 reduction to mature into a smooth, waxy satin matte white.",
-    "explanationZh": "尽管含 11.7% 格斯特利硼酸盐辅助熔融，但高达 21.5% 的滑石+白云石大幅提高了高温粘度与镁含量，必须在 Cone 10 高温还原下才能烧成润如凝脂的蜡质哑光白。",
-    "imageUrl": "",
-    "referenceUrl": "https://www.nowwhatpotteryworks.com/post/glaze-recipes-cone-10",
-    "sourceName": "Now What Pottery Works"
-  },
-  {
-    "id": "q20",
-    "code": "CHARLIE-MANGANESE",
-    "difficulty": "medium",
-    "nameEn": "Charlie D Manganese Satin Black",
-    "nameZh": "查理高温锰质丝滑黑釉",
-    "coneLabel": "Cone 10 (~1300°C)",
-    "firing": "high",
-    "atmosphere": "reduction",
-    "colorId": "tenmoku_black",
-    "colorSwatch": "#2B1D17",
-    "distractorColors": [
-      "matte_white",
-      "raspberry_red",
-      "honey_amber"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Custer Feldspar",
-        "nameZh": "钾长石 (Custer)",
-        "amount": 20.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Kona F-4 Soda Feldspar",
-        "nameZh": "钠长石 (F-4)",
-        "amount": 20.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Silica (Flint)",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 20.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Dolomite",
-        "nameZh": "白云石",
-        "amount": 15.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Talc",
-        "nameZh": "滑石",
-        "amount": 13.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Ball Clay",
-        "nameZh": "球土",
-        "amount": 10.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Whiting",
-        "nameZh": "方解石",
-        "amount": 2.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Manganese Dioxide",
-        "nameZh": "二氧化锰",
-        "amount": 4.0,
-        "isAdditive": true
-      },
-      {
-        "nameEn": "Bentonite",
-        "nameZh": "膨润土",
-        "amount": 2.0,
-        "isAdditive": true
-      }
-    ],
-    "hintEn": "A zero-frit high-magnesia Cone 10 satin base (28% Dolomite + Talc) colored by 4% Manganese Dioxide.",
-    "hintZh": "无熔块高镁高温哑光基础釉（白云石 + 滑石达 28%），外加 4% 二氧化锰呈色。",
-    "explanationEn": "With zero boron and 28% refractory Dolomite + Talc, this is a Cone 10 reduction waxy matte base. Adding 4% Manganese Dioxide yields a deep, dark satin-black / brown-black finish.",
-    "explanationZh": "无硼且含 28% 白云石与滑石的典型 Cone 10 高温还原镁质哑光釉；4% 二氧化锰赋予其深邃柔和的丝绒黑褐色质感。",
-    "imageUrl": "",
-    "referenceUrl": "https://www.corisandler.com/POTTERY%20FILES/GLAZESpottery.htm",
-    "sourceName": "Cori Sandler Glaze Archive"
-  },
-  {
-    "id": "q21",
-    "code": "WAXWING-BROWN",
-    "difficulty": "medium",
-    "nameEn": "Waxwing Iron Brown",
-    "nameZh": "太平鸟中温铁褐釉 (Waxwing Brown)",
-    "coneLabel": "Cone 6 (~1222°C)",
-    "firing": "mid",
-    "atmosphere": "oxidation",
-    "colorId": "honey_amber",
-    "colorSwatch": "#9E622B",
-    "distractorColors": [
-      "tenmoku_black",
-      "celadon_green",
-      "copper_red"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Ferro Frit 3134",
-        "nameZh": "3134 硼钙熔块",
-        "amount": 34.5,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Silica (Quartz)",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 31.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "OM4 Ball Clay",
-        "nameZh": "球土 (OM4)",
-        "amount": 25.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Talc",
-        "nameZh": "滑石",
-        "amount": 9.5,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Red Iron Oxide",
-        "nameZh": "氧化铁红",
-        "amount": 15.0,
-        "isAdditive": true
-      },
-      {
-        "nameEn": "Titanium Dioxide",
-        "nameZh": "二氧化钛",
-        "amount": 0.15,
-        "isAdditive": true
-      }
-    ],
-    "hintEn": "34.5% Frit 3134 + 25% Ball Clay + 9.5% Talc for Cone 6 electric kilns, loaded with 15% Red Iron Oxide.",
-    "hintZh": "34.5% 的 3134 熔块配 25% 球土与 9.5% 滑石（典型中温电窑配方），外加 15% 氧化铁红。",
-    "explanationEn": "34.5% Frit 3134 balanced by 25% ball clay and 31% silica fires reliably at Cone 6 oxidation. High ball clay stiffens the melt compared to Randy's Red, so 15% iron oxide develops into a warm, rich iron-brown/amber.",
-    "explanationZh": "34.5% 3134 熔块搭配较高比例的球土（25%）与石英（31%）适合 Cone 6 氧化焰；较高的铝含量抑制了铁红晶网生长，使 15% 氧化铁呈现出沉稳温润的铁褐/琥珀色。",
-    "imageUrl": "",
-    "referenceUrl": "http://wpapotters.blogspot.com/2010/11/cone-6-oxidation-results-group-2.html",
-    "sourceName": "Western PA Potters"
-  },
-  {
-    "id": "q22",
-    "code": "SPECKLED-BLUE-C6",
-    "difficulty": "medium",
-    "nameEn": "Speckled Titanium Blue-Gray",
-    "nameZh": "中温钛蓝灰窑变釉",
-    "coneLabel": "Cone 6 (~1222°C)",
-    "firing": "mid",
-    "atmosphere": "oxidation",
-    "colorId": "floating_blue",
-    "colorSwatch": "#3B6487",
-    "distractorColors": [
-      "cobalt_blue",
-      "matte_white",
-      "honey_amber"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Silica (Quartz)",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 30.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Gerstley Borate",
-        "nameZh": "格斯特利硼酸盐",
-        "amount": 20.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Custer Feldspar",
-        "nameZh": "钾长石 (Custer)",
-        "amount": 20.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Ferro Frit 3110",
-        "nameZh": "3110 高钠熔块",
-        "amount": 15.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Ball Clay",
-        "nameZh": "球土",
-        "amount": 15.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Titanium Dioxide",
-        "nameZh": "二氧化钛",
-        "amount": 5.0,
-        "isAdditive": true
-      },
-      {
-        "nameEn": "Red Iron Oxide",
-        "nameZh": "氧化铁红",
-        "amount": 1.5,
-        "isAdditive": true
-      },
-      {
-        "nameEn": "Cobalt Oxide",
-        "nameZh": "氧化钴",
-        "amount": 1.0,
-        "isAdditive": true
-      }
-    ],
-    "hintEn": "35% combined Gerstley Borate + Frit 3110 for Cone 6 oxidation, plus Titanium (5%) + Iron (1.5%) + Cobalt (1%).",
-    "hintZh": "20% 硼酸盐 + 15% 3110 熔块构成中温氧化基础，搭配 5% 二氧化钛 + 1.5% 铁红 + 1% 氧化钴。",
-    "explanationEn": "20% Gerstley Borate and 15% Frit 3110 melt cleanly at Cone 6 oxidation. Just like Rutile in Floating Blue, 5% Titanium Dioxide breaks up the 1% Cobalt and 1.5% Iron into variegated, speckled blue-gray streaks.",
-    "explanationZh": "20% 格斯特利硼酸盐与 15% 3110 熔块使其在 Cone 6 氧化焰成熟；5% 二氧化钛引发微晶分相，将氧化钴与氧化铁打破成带有斑点层次的窑变蓝灰色。",
-    "imageUrl": "",
-    "referenceUrl": "http://wpapotters.blogspot.com/2010/11/cone-6-oxidation-results-group-2.html",
-    "sourceName": "Western PA Potters"
-  },
-  {
-    "id": "q23",
-    "code": "TICHANE-BLUE",
-    "difficulty": "medium",
-    "nameEn": "Tichane Ice-Blue Celadon",
-    "nameZh": "蒂尚冰蓝青瓷釉 (Tichane Blue)",
-    "coneLabel": "Cone 10 (~1300°C)",
-    "firing": "high",
-    "atmosphere": "reduction",
-    "colorId": "celadon_green",
-    "colorSwatch": "#7FA38D",
-    "distractorColors": [
-      "tenmoku_black",
-      "glossy_clear",
-      "cobalt_blue"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Silica (Quartz)",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 33.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "G200 Potash Feldspar",
-        "nameZh": "钾长石 (G200)",
-        "amount": 27.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Whiting (Calcium Carbonate)",
-        "nameZh": "方解石（碳酸钙）",
-        "amount": 20.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Grolleg Porcelain Kaolin",
-        "nameZh": "高白高岭土 (Grolleg)",
-        "amount": 20.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Black Iron Oxide",
-        "nameZh": "氧化铁黑 (FeO/Fe3O4)",
-        "amount": 1.0,
-        "isAdditive": true
-      }
-    ],
-    "hintEn": "Ultra-pure Grolleg kaolin + zero-frit Cone 10 base with just 1% Black Iron Oxide—minimal iron for pale icy blue-green!",
-    "hintZh": "超低钛杂质的高白高岭土配无熔块高温基础釉，仅外加 1% 氧化铁黑——极微量铁在还原焰下呈什么冰透色？",
-    "explanationEn": "Named after ceramic scientist Robert Tichane, this zero-frit Cone 10 reduction glaze uses low-titanium Grolleg kaolin and just 1% Black Iron Oxide so ferrous iron stays pure pale ice-blue/celadon green without turning olive.",
-    "explanationZh": "以陶瓷科学家 Robert Tichane 命名的高温还原配方：采用极低钛杂质的 Grolleg 高岭土，配合仅 1% 氧化铁黑，在 Cone 10 还原焰下烧出清冽如冰的淡天青/冰青瓷色。",
-    "imageUrl": "",
-    "referenceUrl": "https://www.nowwhatpotteryworks.com/post/glaze-recipes-cone-10",
-    "sourceName": "Now What Pottery Works"
-  },
-  {
-    "id": "q24",
-    "code": "HAMADA-RUST",
-    "difficulty": "medium",
-    "nameEn": "Hamada Rust (Iron Saturate)",
-    "nameZh": "滨田铁锈红釉 (Hamada Rust)",
-    "coneLabel": "Cone 10 (~1300°C)",
-    "firing": "high",
-    "atmosphere": "reduction",
-    "colorId": "iron_red",
-    "colorSwatch": "#8F3124",
-    "distractorColors": [
-      "celadon_green",
-      "copper_red",
-      "cobalt_blue"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Custer Feldspar",
-        "nameZh": "钾长石 (Custer)",
-        "amount": 77.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Gerstley Borate",
-        "nameZh": "格斯特利硼酸盐",
-        "amount": 12.4,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Whiting (Calcium Carbonate)",
-        "nameZh": "方解石（碳酸钙）",
-        "amount": 6.2,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "EPK Kaolin",
-        "nameZh": "高岭土 (EPK)",
-        "amount": 4.2,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Silica (Quartz)",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 0.2,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Synthetic Red Iron Oxide",
-        "nameZh": "合成氧化铁红",
-        "amount": 8.7,
-        "isAdditive": true
-      }
-    ],
-    "hintEn": "77% Feldspar + 12.4% Gerstley Borate + almost zero added silica, saturated with 8.7% Red Iron Oxide.",
-    "hintZh": "高达 77% 钾长石配 12.4% 硼酸盐（几乎不额外加石英），外加 8.7% 氧化铁红。",
-    "explanationEn": "John Britt's famous Hamada Rust uses a high-feldspar, boron-assisted Cone 10 reduction melt. At 8.7% iron oxide with very low free silica, iron precipitates on cooling as warm rusty red-orange patches over dark brown.",
-    "explanationZh": "John Britt 收录的经典滨田铁锈釉：77% 钾长石配少量硼助熔，在 Cone 10 高温还原下，8.7% 氧化铁在低游离石英熔体中冷却析晶，形成浓郁的铁锈红/柿红质感。",
-    "imageUrl": "",
-    "referenceUrl": "https://claybucket.com/wp-content/uploads/cadaily-cone10recipes.pdf",
-    "sourceName": "Ceramic Arts Daily / Claybucket"
-  },
-  {
-    "id": "q25",
-    "code": "MGBASE7-PINK",
+    "id": "g2927",
+    "code": "GLAZY #2927",
     "difficulty": "hard",
-    "nameEn": "MGBase7 Chrome-Tin Raspberry Pink",
-    "nameZh": "经典铬锡粉红 / 覆盆子红釉",
-    "coneLabel": "Cone 6 (~1222°C)",
-    "firing": "mid",
-    "atmosphere": "oxidation",
-    "colorId": "raspberry_red",
-    "colorSwatch": "#B84A6A",
-    "distractorColors": [
-      "copper_green",
-      "glossy_white",
-      "celadon_green"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Silica (Quartz)",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 30.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Whiting (Calcium Carbonate)",
-        "nameZh": "方解石（碳酸钙）",
-        "amount": 20.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Nepheline Syenite",
-        "nameZh": "霞石正长岩",
-        "amount": 18.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "OM4 Ball Clay",
-        "nameZh": "球土 (OM4)",
-        "amount": 18.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Ferro Frit 3134",
-        "nameZh": "3134 硼钙熔块",
-        "amount": 14.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Tin Oxide",
-        "nameZh": "氧化锡",
-        "amount": 7.5,
-        "isAdditive": true
-      },
-      {
-        "nameEn": "Chrome Oxide",
-        "nameZh": "氧化铬",
-        "amount": 0.2,
-        "isAdditive": true
-      }
-    ],
-    "hintEn": "Don't let Chrome Oxide fool you into guessing green! Look at the high Calcium (20% Whiting) + massive 7.5% Tin Oxide + trace 0.2% Chrome.",
-    "hintZh": "千万别看到氧化铬就猜绿色！注意高钙（20% 方解石）+ 高达 7.5% 氧化锡 + 仅 0.2% 微量氧化铬的经典化学反应！",
-    "explanationEn": "One of ceramic chemistry's greatest surprises: while Chrome normally fires opaque green, tiny 0.2% Chrome Oxide combined with 7.5% Tin Oxide in a zinc-free, high-calcium Cone 6 oxidation base forms pink-burgundy malayaite crystals!",
-    "explanationZh": "陶瓷釉化学最著名的反常识现象之一：氧化铬通常呈绿色，但在无锌、高钙（20% 方解石）的中温 Cone 6 氧化基础釉中，仅 0.2% 微量铬与 7.5% 氧化锡结合会生成铬锡红晶格，烧出惊艳的覆盆子粉红/紫红！",
-    "imageUrl": "",
-    "referenceUrl": "https://digitalfire.com/recipe/mgbase7",
-    "sourceName": "Digitalfire (Mastering Glazes)"
-  },
-  {
-    "id": "q26",
-    "code": "ALKALINE-TURQ",
-    "difficulty": "hard",
-    "nameEn": "Alkaline Deep Turquoise",
-    "nameZh": "低温高钠碱釉孔雀蓝 (Alkaline Turquoise)",
-    "coneLabel": "Cone 04–03 (~1060–1100°C)",
-    "firing": "low",
-    "atmosphere": "oxidation",
-    "colorId": "turquoise_blue",
-    "colorSwatch": "#2E8B8B",
-    "distractorColors": [
-      "copper_green",
-      "copper_red",
-      "cobalt_blue"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Ferro Frit 3110",
-        "nameZh": "3110 高钠低铝熔块",
-        "amount": 54.3,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Ferro Frit 3195",
-        "nameZh": "3195 硼钙熔块",
-        "amount": 18.1,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Gerstley Borate",
-        "nameZh": "格斯特利硼酸盐",
-        "amount": 9.5,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Silica (Flint)",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 9.5,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "EPK Kaolin",
-        "nameZh": "高岭土 (EPK)",
-        "amount": 8.6,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Copper Carbonate",
-        "nameZh": "碳酸铜",
-        "amount": 4.8,
-        "isAdditive": true
-      },
-      {
-        "nameEn": "Bentonite",
-        "nameZh": "膨润土",
-        "amount": 2.0,
-        "isAdditive": true
-      }
-    ],
-    "hintEn": "Over 54% high-sodium, low-alumina Frit 3110 + 4.8% Copper Carbonate—high alkali shifts copper away from grass green!",
-    "hintZh": "高达 54.3% 的 3110 高钠低铝熔块 + 4.8% 碳酸铜——强碱环境会让铜离子发生什么色相偏移？",
-    "explanationEn": "Copper normally fires leaf-green in calcium/alumina glazes, but in a high-sodium, low-alumina alkaline base (54.3% Frit 3110) fired to Cone 04 oxidation, copper shifts dramatically into electric Egyptian/Persian turquoise!",
-    "explanationZh": "在普通钙铝釉中铜呈草绿色，但在 54.3% 3110 高钠低铝强碱熔块主导的低温 Cone 04 氧化釉中，铜离子的配位环境改变，会烧出极为艳丽的波斯/埃及孔雀蓝（法华蓝）！",
-    "imageUrl": "",
-    "referenceUrl": "https://www.lindaarbuckle.com/handouts/lowfire-glaze-recipes.htm",
-    "sourceName": "Linda Arbuckle Ceramics"
-  },
-  {
-    "id": "q27",
-    "code": "ZINC-CRYSTALLINE",
-    "difficulty": "hard",
-    "nameEn": "Zinc-Silica Macro-Crystalline Base",
-    "nameZh": "高温锌硅大结晶釉基础配方",
-    "coneLabel": "Cone 9–10 (~1280–1300°C)",
-    "firing": "high",
-    "atmosphere": "oxidation",
-    "colorId": "crystalline_gold",
-    "colorSwatch": "#D9C89E",
-    "distractorColors": [
-      "glossy_clear",
-      "matte_white",
-      "turquoise_blue"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Ferro Frit 3110",
-        "nameZh": "3110 高钠低铝熔块",
-        "amount": 51.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Calcined Zinc Oxide",
-        "nameZh": "煅烧氧化锌",
-        "amount": 25.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Silica (325 mesh)",
-        "nameZh": "细目石英（二氧化硅）",
-        "amount": 24.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Titanium Dioxide",
-        "nameZh": "二氧化钛",
-        "amount": 6.0,
-        "isAdditive": true
-      }
-    ],
-    "hintEn": "Trap alert! 51% Frit 3110 looks low-fire, but look at the 25% Zinc Oxide and ZERO clay/alumina—this ultra-fluid melt grows huge zinc-silicate crystals at high temp!",
-    "hintZh": "警惕陷阱！51% 的 3110 熔块看似低温，但搭配高达 25% 的氧化锌且零高岭土/零氧化铝——这是专为高温电窑长出大晶花设计的配方！",
-    "explanationEn": "A classic macro-crystalline formula: zero clay keeps alumina near 0% so huge willemite (zinc silicate) crystals can grow freely during controlled cooling from Cone 9–10 oxidation, with 6% Titanium seeding golden-white crystal blooms.",
-    "explanationZh": "经典的高温大结晶釉体系：刻意不加任何黏土以保持极低氧化铝与超低粘度，在 Cone 9–10 氧化焰高温熔融后经控温保温，25% 氧化锌与石英生长出绚丽的硅酸锌大晶花（6% 二氧化钛辅助成核并带来淡金白光泽）。",
-    "imageUrl": "",
-    "referenceUrl": "https://wiki.glazy.org/t/getting-started-with-crystalline-glazes/622.html",
-    "sourceName": "Glazy Ceramics Wiki"
-  },
-  {
-    "id": "q28",
-    "code": "LEE-LOVE-CHUN",
-    "difficulty": "hard",
-    "nameEn": "Lee Love Opalescent Chun Blue",
-    "nameZh": "李·洛夫骨灰钧蓝釉 (Chun Blue)",
-    "coneLabel": "Cone 9–10 (~1280–1300°C)",
+    "nameEn": "Nigel Wood Jun (Chun Blue)",
+    "nameZh": "奈杰尔·伍德钧窑天青釉 (Jun / Chun)",
+    "coneLabel": "Cone 9–12 (~1280–1315°C)",
     "firing": "high",
     "atmosphere": "reduction",
     "colorId": "chun_blue",
     "colorSwatch": "#7DA7C4",
     "distractorColors": [
-      "honey_amber",
-      "glossy_clear",
-      "celadon_green"
+      "celadon_green",
+      "matte_white",
+      "cobalt_blue"
     ],
     "ingredients": [
       {
         "nameEn": "Potash Feldspar",
         "nameZh": "钾长石",
-        "amount": 86.0,
+        "amount": 45.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 29.0,
         "isAdditive": false
       },
       {
         "nameEn": "Whiting (Calcium Carbonate)",
         "nameZh": "方解石（碳酸钙）",
-        "amount": 7.5,
+        "amount": 11.0,
         "isAdditive": false
       },
       {
-        "nameEn": "Softwood Ash",
-        "nameZh": "软木灰",
-        "amount": 4.3,
+        "nameEn": "Dolomite",
+        "nameZh": "白云石",
+        "amount": 6.5,
         "isAdditive": false
       },
       {
-        "nameEn": "Bone Ash (Calcium Phosphate)",
+        "nameEn": "Kaolin",
+        "nameZh": "高岭土",
+        "amount": 5.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Bone Ash",
         "nameZh": "骨灰（磷酸钙）",
-        "amount": 2.2,
+        "amount": 2.0,
         "isAdditive": false
       },
       {
-        "nameEn": "Yellow Ochre",
-        "nameZh": "黄土（含微铁）",
-        "amount": 1.1,
-        "isAdditive": true
-      },
-      {
-        "nameEn": "Bentonite",
-        "nameZh": "膨润土",
-        "amount": 1.1,
-        "isAdditive": true
+        "nameEn": "Red Iron Oxide",
+        "nameZh": "氧化铁红",
+        "amount": 1.5,
+        "isAdditive": false
       }
     ],
-    "hintEn": "Zero cobalt! Yet 86% Feldspar + Wood Ash + 2.2% Bone Ash (phosphorus) + trace iron creates a famous optical blue via light scattering.",
-    "hintZh": "完全不含氧化钴！86% 钾长石搭配木灰、2.2% 骨灰（五氧化二磷）与微量黄土铁，在高温还原下靠光学散射呈什么传奇釉色？",
-    "explanationEn": "Phosphorus from Bone Ash (2.2%) and Wood Ash (4.3%) induces liquid-liquid phase separation in this Cone 9–10 reduction feldspar glaze. Microscopic droplets scatter blue wavelengths (Tyndall effect), creating opalescent Chun sky-blue without a speck of cobalt.",
-    "explanationZh": "骨灰（2.2%）与木灰（4.3%）引入的五氧化二磷在 Cone 9–10 高温还原釉中引发液相分相，纳米级分相液滴对短波蓝光产生丁达尔结构散射，无需一丝氧化钴即可烧出乳光天青的宋代钧蓝效果。",
-    "imageUrl": "",
-    "referenceUrl": "https://www.corisandler.com/POTTERY%20FILES/GLAZESpottery.htm",
-    "sourceName": "Cori Sandler Glaze Archive"
+    "hintEn": "High-silica, low-kaolin (5%) Cone 10 base with 2% Bone Ash (phosphorus) and 1.5% Red Iron—ZERO Cobalt or Copper!",
+    "hintZh": "高硅、极低高岭土（5%）的高温釉，加入 2% 骨灰（引入磷元素）与 1.5% 氧化铁——完全不含钴或铜！",
+    "explanationEn": "Nigel Wood's historic Song-dynasty Jun (Chun) formulation relies on physics, not cobalt! High silica, low alumina (5% kaolin), and 2% phosphorus-rich Bone Ash trigger liquid-liquid phase separation; microscopic glass droplets scatter short blue wavelengths (Rayleigh scattering) over reduced 1.5% iron.",
+    "explanationZh": "奈杰尔·伍德复刻的宋代钧釉原理：高硅低铝加 2% 骨灰（磷酸钙）在 Cone 10 还原焰中引发液-液分相，微米级玻璃相乳光发生瑞利散射，无需一丝钴料即可呈现天青乳光蓝。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/27/l_2927.5cd05d60acf22.jpg",
+    "referenceUrl": "https://glazy.org/recipes/2927",
+    "sourceName": "Glazy #2927"
   },
   {
-    "id": "q29",
-    "code": "MONTMOLLIN-OILSPOT",
+    "id": "g3078",
+    "code": "GLAZY #3078",
     "difficulty": "hard",
-    "nameEn": "Montmollin Oil-Spot Tenmoku",
-    "nameZh": "蒙莫林高温氧化油滴天目釉",
-    "coneLabel": "Cone 10 (~1300°C)",
+    "nameEn": "Coleman Oilspot Tenmoku",
+    "nameZh": "科尔曼油滴天目釉 (Coleman Oilspot)",
+    "coneLabel": "Cone 9–12 (~1280–1315°C)",
     "firing": "high",
-    "atmosphere": "oxidation",
+    "atmosphere": "both",
     "colorId": "tenmoku_black",
     "colorSwatch": "#2B1D17",
     "distractorColors": [
       "iron_red",
-      "celadon_green",
+      "shino_orange",
       "honey_amber"
     ],
     "ingredients": [
       {
         "nameEn": "Custer Feldspar",
         "nameZh": "钾长石 (Custer)",
-        "amount": 80.2,
+        "amount": 85.0,
         "isAdditive": false
       },
       {
         "nameEn": "Silica (Quartz)",
         "nameZh": "石英（二氧化硅）",
-        "amount": 5.7,
+        "amount": 6.0,
         "isAdditive": false
       },
       {
-        "nameEn": "Bone Ash",
-        "nameZh": "骨灰（磷酸钙）",
-        "amount": 5.7,
+        "nameEn": "Calcined Talc",
+        "nameZh": "煅烧滑石",
+        "amount": 5.0,
         "isAdditive": false
       },
       {
-        "nameEn": "Talc",
-        "nameZh": "滑石",
-        "amount": 4.7,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Whiting",
-        "nameZh": "方解石",
-        "amount": 3.7,
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 4.0,
         "isAdditive": false
       },
       {
@@ -2474,167 +2368,85 @@
         "isAdditive": true
       }
     ],
-    "hintEn": "Watch the atmosphere! 80% Feldspar + Talc + Bone Ash + 8.5% Iron—stiff oil-spot glazes rely on Fe2O3 releasing oxygen bubbles at Cone 10 in an ELECTRIC/OXIDATION kiln!",
-    "hintZh": "注意烧成气氛陷阱！80% 钾长石 + 滑石 + 骨灰 + 8.5% 氧化铁——经典油滴天目靠三氧化二铁在高温下自行分解吐出氧气泡，反而需要哪种气氛？",
-    "explanationEn": "Published by John Britt, classic oil-spot tenmokus are fired in Cone 10–11 OXIDATION (not reduction!). Above ~1250°C, Fe2O3 thermally decomposes and releases oxygen bubbles that carry iron-rich rings to the surface of the stiff feldspar-magnesia melt, cooling into silvery oil spots on black.",
-    "explanationZh": "John Britt 经典油滴天目配方：恰恰需要在 Cone 10–11 **氧化焰**（电窑即可）厚釉烧成！高温下过饱和的 Fe2O3 分解释放氧气泡，气泡破裂时将富铁液带至高粘度的长石-滑石釉面，冷却后在黑釉底上结出银色/铁锈色油滴斑点。",
-    "imageUrl": "",
-    "referenceUrl": "https://ceramicstoday.glazy.org/articles/oilspot.html",
-    "sourceName": "John Britt / Ceramics Today"
+    "hintEn": "An extreme 85% Potash Feldspar base with 5% Talc and 8.5% Red Iron Oxide—works in both oxidation and reduction!",
+    "hintZh": "高达 85% 的极高钾长石基釉配 5% 煅烧滑石与 8.5% 氧化铁红，在氧化与还原焰中皆可烧出特殊铁结晶！",
+    "explanationEn": "85% Custer Feldspar creates a viscous, high-potassium Cone 9–12 melt (working in both oxidation and reduction). At peak heat, 8.5% Red Iron Oxide releases oxygen bubbles that burst and heal into silvery-metallic oil spots across a glossy black field.",
+    "explanationZh": "85% 钾长石形成高粘度高温熔体（氧化与还原皆宜）；高温下 8.5% 氧化铁分解释放氧气泡，气泡破裂并在釉面平复时析出银褐色金属油滴结晶，呈现经典油滴天目黑。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/78/l_3078.55ea42fb6ac86.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/3078",
+    "sourceName": "Glazy #3078"
   },
   {
-    "id": "q30",
-    "code": "WOOD-ASH-404020",
+    "id": "g597",
+    "code": "GLAZY #597",
     "difficulty": "hard",
-    "nameEn": "Classic 40/40/20 Wood Ash Glaze",
-    "nameZh": "经典 40/40/20 天然草木灰釉",
-    "coneLabel": "Cone 9–10 (~1280–1300°C)",
+    "nameEn": "Rutile Blue I",
+    "nameZh": "高温无钴金红石窑变蓝 (Rutile Blue I)",
+    "coneLabel": "Cone 10–11 (~1300–1315°C)",
     "firing": "high",
     "atmosphere": "reduction",
-    "colorId": "celadon_green",
-    "colorSwatch": "#7FA38D",
+    "colorId": "floating_blue",
+    "colorSwatch": "#3B6487",
     "distractorColors": [
-      "glossy_white",
-      "cobalt_blue",
-      "copper_red"
+      "honey_amber",
+      "celadon_green",
+      "matte_white"
     ],
     "ingredients": [
-      {
-        "nameEn": "Wood Ash (Washed or Unwashed)",
-        "nameZh": "天然草木灰",
-        "amount": 40.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Potash Feldspar",
-        "nameZh": "钾长石",
-        "amount": 40.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Ball Clay / Kaolin",
-        "nameZh": "球土 / 高岭土",
-        "amount": 20.0,
-        "isAdditive": false
-      }
-    ],
-    "hintEn": "Zero added colorants—yet 40% natural Wood Ash brings its own hidden calcium, phosphorus, manganese, and trace iron!",
-    "hintZh": "配方里没有加任何着色氧化物——但高达 40% 的天然草木灰自身就藏着钙、磷、微量铁与锰！",
-    "explanationEn": "The timeless 40:40:20 ash glaze relies on wood ash as a natural high-fire flux (rich in CaO, K2O, P2O5, and 1–3% trace iron). In Cone 9–10 reduction, that natural trace iron and phosphorus produce fluid, streaky olive-celadon greens.",
-    "explanationZh": "东西方陶艺流传千年的 40/40/20 草木灰经典配比：木灰本身富含钙、钾、磷与 1–3% 天然微量铁，在 Cone 9–10 高温还原焰下无需外加着色剂，即可自然流动并呈现出苍翠温润的青瓷/橄榄青灰釉色。",
-    "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg22k4DIoHBAZBnhBNcsip3i5U1xol2rbwjpYUSsejOQLh_vBLcNo9FkRCgkTBK4wGC60GjKkChvN3ra0EIKMHTTRMoW28n8SWTsWyyFYrId68tfPfZdOc7ubiO8LqpCBbbhpSBquwhtxZ6/s1600/20190804_0004.jpg",
-    "referenceUrl": "https://opopots.blogspot.com/2019/08/an-august-wood-firing-about-ash-glazes.html",
-    "sourceName": "Peter's Pottery (Ash Glazes)"
-  },
-  {
-    "id": "q31",
-    "code": "NUKA-ASH",
-    "difficulty": "hard",
-    "nameEn": "Nuka Milky Ash Glaze",
-    "nameZh": "日式糠白灰釉 (Nuka Glaze)",
-    "coneLabel": "Cone 9–10 (~1280–1300°C)",
-    "firing": "high",
-    "atmosphere": "reduction",
-    "colorId": "chun_blue",
-    "colorSwatch": "#7DA7C4",
-    "distractorColors": [
-      "tenmoku_black",
-      "iron_red",
-      "glossy_clear"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Unwashed Wood Ash",
-        "nameZh": "未洗草木灰",
-        "amount": 40.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Potash Feldspar",
-        "nameZh": "钾长石",
-        "amount": 30.0,
-        "isAdditive": false
-      },
       {
         "nameEn": "Silica (Quartz)",
         "nameZh": "石英（二氧化硅）",
-        "amount": 30.0,
-        "isAdditive": false
-      }
-    ],
-    "hintEn": "Only 3 ingredients—40% Wood Ash, 30% Feldspar, and a high 30% Silica (zero clay!) mimicking traditional rice-hull ash Nuka.",
-    "hintZh": "仅三种原料：40% 草木灰 + 30% 钾长石 + 高达 30% 石英（零黏土）——模拟日本传统稻壳灰糠白釉的高硅分相结构！",
-    "explanationEn": "Traditional Nuka glazes combine high silica (30% here, mimicking silica-rich rice-straw ash) with wood ash phosphorus and zero clay. At Cone 9–10 reduction, the high SiO2:Al2O3 ratio triggers opalescent milky-white to icy blue-white phase separation.",
-    "explanationZh": "日式糠白釉（Nuka）以高硅低铝为灵魂：30% 石英配 40% 草木灰且不加黏土，在 Cone 9–10 高温还原下因高硅铝比与木灰含磷而强烈分相，烧出乳白泛天青（钧蓝感）的温润半透明釉面。",
-    "imageUrl": "",
-    "referenceUrl": "https://opopots.blogspot.com/2019/08/an-august-wood-firing-about-ash-glazes.html",
-    "sourceName": "Peter's Pottery (Ash Glazes)"
-  },
-  {
-    "id": "q32",
-    "code": "CHERRY-SHINO-C6",
-    "difficulty": "hard",
-    "nameEn": "Cherry Blossom Cone 6 Shino",
-    "nameZh": "樱花中温锂志野釉 (Cone 6 Shino)",
-    "coneLabel": "Cone 6 (~1222°C)",
-    "firing": "mid",
-    "atmosphere": "both",
-    "colorId": "shino_orange",
-    "colorSwatch": "#C96D3B",
-    "distractorColors": [
-      "matte_white",
-      "glossy_clear",
-      "celadon_green"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Nepheline Syenite",
-        "nameZh": "霞石正长岩",
-        "amount": 40.0,
+        "amount": 31.6,
         "isAdditive": false
       },
       {
-        "nameEn": "Spodumene (Lithium Mineral)",
-        "nameZh": "锂辉石 (Spodumene)",
-        "amount": 40.0,
+        "nameEn": "Custer Feldspar",
+        "nameZh": "钾长石 (Custer)",
+        "amount": 28.9,
         "isAdditive": false
       },
       {
-        "nameEn": "Soda Ash (Sodium Carbonate)",
-        "nameZh": "纯碱（碳酸钠）",
-        "amount": 10.0,
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 20.6,
         "isAdditive": false
       },
       {
-        "nameEn": "EPK Kaolin",
+        "nameEn": "EP Kaolin",
         "nameZh": "高岭土 (EPK)",
-        "amount": 10.0,
+        "amount": 18.9,
         "isAdditive": false
+      },
+      {
+        "nameEn": "Rutile",
+        "nameZh": "金红石",
+        "amount": 7.0,
+        "isAdditive": true
       }
     ],
-    "hintEn": "Zero boron frit and zero Gerstley Borate—yet 40% Spodumene (lithium!) + 40% Nepheline Syenite + 10% Soda Ash brings a classic Shino down to Mid-Fire!",
-    "hintZh": "不含任何硼熔块或硼酸盐——但高达 40% 的锂辉石（强助熔锂）+ 40% 霞石 + 10% 纯碱，把原本高温的志野釉成功降到了中温！",
-    "explanationEn": "A brilliant boron-free mid-fire trick: 40% Spodumene introduces powerful lithium flux alongside 40% Nepheline Syenite and 10% soluble Soda Ash, allowing this Shino to mature at Cone 6 (both oxidation and reduction) with warm orange-blush flashing and creamy white pooling.",
-    "explanationZh": "非常巧妙的无硼中温配方：40% 锂辉石引入强力助熔的氧化锂，与 40% 霞石、10% 水溶性纯碱形成低共熔点，让志野釉在 Cone 6（氧化/还原皆可）成熟，呈现温润乳白与橘红火色。",
-    "imageUrl": "",
-    "referenceUrl": "https://ceramicartsnetwork.org/docs/default-source/uploadedfiles/wp-content/uploads/2008/04/33triedtrueglazes.pdf",
-    "sourceName": "Ceramic Arts Network"
+    "hintEn": "A pure Cone 10 clear base with 7% Rutile—and ZERO Cobalt or Copper! What does high titanium/iron do in reduction?",
+    "hintZh": "纯高温透明基础釉外加 7% 金红石——完全不含钴和铜！高比例钛铁矿物在还原焰中会烧出什么惊喜釉色？",
+    "explanationEn": "Without any cobalt, 7% Rutile (natural titanium dioxide + iron) in a Cone 10–11 reduction kiln forms reduced Ti3+ and phase-separated micro-crystals that scatter light into variegated steel-blue and misty floating blue streaks.",
+    "explanationZh": "配方不含一丁点钴料：7% 金红石（天然二氧化钛含铁）在 Cone 10–11 还原焰中发生钛离子还原与微晶分相，光散射叠加铁呈色，窑变出迷人的灰蓝/浮蓝流纹。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/97/l_597.561deb60b063d.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/597",
+    "sourceName": "Glazy #597"
   },
   {
-    "id": "q33",
-    "code": "PETES-STRONTIUM",
+    "id": "g504",
+    "code": "GLAZY #504",
     "difficulty": "hard",
-    "nameEn": "Pete's Strontium Matte Turquoise",
-    "nameZh": "皮特锶质哑光孔雀蓝釉",
-    "coneLabel": "Cone 6–10 (~1222–1300°C)",
-    "firing": "mid",
+    "nameEn": "Pete Pinnell Strontium Matte",
+    "nameZh": "皮特·皮内尔高温锶质哑光白釉",
+    "coneLabel": "Cone 9–11 (~1280–1315°C)",
+    "firing": "high",
     "atmosphere": "both",
-    "colorId": "turquoise_blue",
-    "colorSwatch": "#2E8B8B",
+    "colorId": "matte_white",
+    "colorSwatch": "#EAE4D8",
     "distractorColors": [
-      "copper_red",
-      "cobalt_blue",
-      "matte_white"
+      "glossy_clear",
+      "shino_orange",
+      "celadon_green"
     ],
     "ingredients": [
       {
@@ -2650,8 +2462,8 @@
         "isAdditive": false
       },
       {
-        "nameEn": "Grolleg Kaolin",
-        "nameZh": "高白高岭土 (Grolleg)",
+        "nameEn": "Ball Clay",
+        "nameZh": "球土 (Ball Clay)",
         "amount": 10.0,
         "isAdditive": false
       },
@@ -2668,149 +2480,457 @@
         "isAdditive": false
       },
       {
-        "nameEn": "Copper Carbonate",
-        "nameZh": "碳酸铜",
-        "amount": 5.0,
-        "isAdditive": true
-      }
-    ],
-    "hintEn": "Zero boron frit! Instead, 60% Nepheline Syenite + 20% Strontium Carbonate + 1% Lithium Carbonate melts at Cone 6 (and up to 10) and shifts 5% Copper toward vivid matte turquoise.",
-    "hintZh": "无硼熔块！靠 60% 霞石 + 20% 碳酸锶（钡的安全替代品）+ 1% 碳酸锂在中温成熟，并让 5% 碳酸铜发出标志性的哑光孔雀蓝绿！",
-    "explanationEn": "Strontium Carbonate (20%) acts like a safer barium substitute, combining with high-alkali Nepheline Syenite (60%) and 1% Lithium Carbonate to melt from Cone 6 up to Cone 10 in either atmosphere, shifting 5% copper into a velvety matte turquoise/teal.",
-    "explanationZh": "20% 碳酸锶作为安全的钡替代助熔剂，与 60% 霞石正长岩、1% 碳酸锂协同，可在 Cone 6（及至 Cone 10）氧化或还原焰下烧出丝绒般的哑光孔雀蓝绿釉面。",
-    "imageUrl": "",
-    "referenceUrl": "https://www.lindaarbuckle.com/handouts/mid-range-glaze-recipes.htm",
-    "sourceName": "Linda Arbuckle Ceramics"
-  },
-  {
-    "id": "q34",
-    "code": "SPODUMENE-METALLIC",
-    "difficulty": "hard",
-    "nameEn": "Spodumene Metallic Black",
-    "nameZh": "中温锂辉石金属黑釉",
-    "coneLabel": "Cone 6 (~1222°C)",
-    "firing": "mid",
-    "atmosphere": "oxidation",
-    "colorId": "tenmoku_black",
-    "colorSwatch": "#2B1D17",
-    "distractorColors": [
-      "floating_blue",
-      "copper_green",
-      "iron_red"
-    ],
-    "ingredients": [
-      {
-        "nameEn": "Spodumene (Lithium Mineral)",
-        "nameZh": "锂辉石 (Spodumene)",
-        "amount": 50.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Gerstley Borate",
-        "nameZh": "格斯特利硼酸盐",
-        "amount": 25.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Silica (Flint)",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 25.0,
-        "isAdditive": false
-      },
-      {
-        "nameEn": "Black Iron Oxide",
-        "nameZh": "氧化铁黑",
-        "amount": 10.0,
-        "isAdditive": true
-      },
-      {
-        "nameEn": "Copper Carbonate",
-        "nameZh": "碳酸铜",
-        "amount": 4.0,
-        "isAdditive": true
-      },
-      {
-        "nameEn": "Cobalt Oxide",
-        "nameZh": "氧化钴",
+        "nameEn": "Bentonite",
+        "nameZh": "膨润土",
         "amount": 2.0,
         "isAdditive": true
       }
     ],
-    "hintEn": "50% Spodumene + 25% Gerstley Borate (mid-fire!) overloaded with a massive 16% total metal oxides (Iron + Copper + Cobalt).",
-    "hintZh": "50% 锂辉石 + 25% 硼酸盐锁定中温氧化，同时超饱和堆叠高达 16% 的三大金属氧化物（铁+铜+钴）！",
-    "explanationEn": "50% Spodumene and 25% Gerstley Borate create a reactive Cone 6 oxidation base. Saturating it with 16% combined metal oxides (10% Black Iron, 4% Copper, 2% Cobalt) forces metallic oxide crystals to precipitate on the surface as a dark metallic black.",
-    "explanationZh": "50% 锂辉石搭配 25% 格斯特利硼酸盐构成 Cone 6 氧化活性基础釉；高达 16% 的铁、铜、钴复合氧化物严重过饱和，冷却时在釉表析出金属微晶，呈现出冷峻的金属黑釉质感。",
-    "imageUrl": "",
-    "referenceUrl": "https://www.lindaarbuckle.com/handouts/mid-range-glaze-recipes.htm",
-    "sourceName": "Linda Arbuckle Ceramics"
+    "hintEn": "High Nepheline Syenite (60%) + 20% Strontium Carbonate (the non-toxic barium substitute!) with zero colorants.",
+    "hintZh": "60% 霞石正长岩搭配 20% 碳酸锶（经典无毒钡替代哑光剂），无任何着色剂。",
+    "explanationEn": "Strontium Carbonate (20%) acts as a safe alternative to toxic barium in Cone 9–11 (oxidation or reduction) mattes. Paired with 60% nepheline syenite and low silica, it cools into a velvety satin-matte white base.",
+    "explanationZh": "20% 碳酸锶是替代有毒碳酸钡的经典高级哑光助熔剂；搭配 60% 霞石正长岩与低石英，在 Cone 9–11 氧化或还原焰中均烧出细腻如丝绸的哑光白。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/04/l_504.58cd9fa7c5666.png?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/504",
+    "sourceName": "Glazy #504"
   },
   {
-    "id": "q35",
-    "code": "BLUE-OPAL-10",
+    "id": "g53216",
+    "code": "GLAZY #53216",
     "difficulty": "hard",
-    "nameEn": "Blue Opal (Rutile-Dolomite Blue)",
-    "nameZh": "高温金红石蛋白蓝釉 (Blue Opal)",
-    "coneLabel": "Cone 10 (~1300°C)",
+    "nameEn": "Chicago 1-33 (Cobalt w/ Violet Crystals)",
+    "nameZh": "高温白云石钴蓝紫晶釉 (Chicago 1-33)",
+    "coneLabel": "Cone 8–11 (~1260–1315°C)",
     "firing": "high",
-    "atmosphere": "reduction",
-    "colorId": "chun_blue",
-    "colorSwatch": "#7DA7C4",
+    "atmosphere": "both",
+    "colorId": "cobalt_blue",
+    "colorSwatch": "#274E8C",
     "distractorColors": [
-      "honey_amber",
-      "matte_white",
-      "iron_red"
+      "floating_blue",
+      "tenmoku_black",
+      "turquoise_blue"
     ],
     "ingredients": [
       {
-        "nameEn": "Silica (Flint)",
-        "nameZh": "石英（二氧化硅）",
-        "amount": 35.8,
+        "nameEn": "Nepheline Syenite",
+        "nameZh": "霞石正长岩",
+        "amount": 37.5,
         "isAdditive": false
       },
       {
-        "nameEn": "Nepheline Syenite",
-        "nameZh": "霞石正长岩",
-        "amount": 35.6,
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 25.0,
         "isAdditive": false
       },
       {
         "nameEn": "Dolomite",
         "nameZh": "白云石",
-        "amount": 17.1,
+        "amount": 22.5,
         "isAdditive": false
       },
       {
-        "nameEn": "Kaolin",
-        "nameZh": "高岭土",
-        "amount": 5.9,
+        "nameEn": "Ferro Frit 3134",
+        "nameZh": "3134 硼钙熔块",
+        "amount": 7.5,
         "isAdditive": false
       },
       {
-        "nameEn": "Whiting",
-        "nameZh": "方解石",
-        "amount": 3.1,
+        "nameEn": "Spodumene",
+        "nameZh": "锂辉石 (Spodumene)",
+        "amount": 7.5,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Cobalt Carbonate",
+        "nameZh": "碳酸钴",
+        "amount": 5.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Bentonite",
+        "nameZh": "膨润土",
+        "amount": 4.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "Only 7.5% Frit 3134 (too little for Cone 6 alone!) + 22.5% Dolomite + 5% Cobalt Carbonate—fires cleanly across atmospheres.",
+    "hintZh": "仅含 7.5% 的 3134 熔块（不足以拉至中温，主要用于高火助熔），配 22.5% 白云石与 5% 碳酸钴！",
+    "explanationEn": "The small 7.5% Frit 3134 and 7.5% Spodumene melt-assist this high-dolomite Cone 8–11 glaze (works in both oxidation and reduction). High magnesium (22.5% Dolomite) interacts with 5% Cobalt Carbonate to form rich cobalt blue speckled with violet magnesium-cobalt crystals.",
+    "explanationZh": "少量 7.5% 熔块与锂辉石仅作高温助熔（成熟区间 Cone 8–11，氧化还原皆宜）；22.5% 白云石中的氧化镁与 5% 碳酸钴反应，在深钴蓝中析出迷人的紫罗兰微晶。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/16/l_53216.5de03c5abf43e.jpg",
+    "referenceUrl": "https://glazy.org/recipes/53216",
+    "sourceName": "Glazy #53216"
+  },
+  {
+    "id": "g18051",
+    "code": "GLAZY #18051",
+    "difficulty": "hard",
+    "nameEn": "CJ Frosty Zinc Crystalline",
+    "nameZh": "高温锌硅微结晶釉 (CJ Frosty Crystal)",
+    "coneLabel": "Cone 9–10 (~1280–1300°C)",
+    "firing": "high",
+    "atmosphere": "oxidation",
+    "colorId": "crystalline_gold",
+    "colorSwatch": "#D9C89E",
+    "distractorColors": [
+      "glossy_clear",
+      "matte_white",
+      "floating_blue"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Nepheline Syenite",
+        "nameZh": "霞石正长岩",
+        "amount": 40.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 29.0,
         "isAdditive": false
       },
       {
         "nameEn": "Zinc Oxide",
         "nameZh": "氧化锌",
-        "amount": 2.5,
+        "amount": 17.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 9.5,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "EP Kaolin",
+        "nameZh": "高岭土 (EPK)",
+        "amount": 5.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Bentonite",
+        "nameZh": "膨润土",
+        "amount": 3.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Rutile",
+        "nameZh": "金红石",
+        "amount": 2.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "High Zinc Oxide (17%) + 29% Silica + very low Kaolin (5%) + 2% Rutile nucleator—zero boron frit!",
+    "hintZh": "高达 17% 氧化锌 + 29% 石英 + 极低高岭土（5%）+ 2% 金红石晶核剂，且无硼熔块！",
+    "explanationEn": "17% Zinc Oxide combined with 29% Silica and very low alumina (5% EPK) is the classic willemite (Zn2SiO4) zinc-silicate crystalline architecture. Fired in oxidation with 2% rutile as a crystal nucleator, it grows frosty golden-white micro-crystals on cooling.",
+    "explanationZh": "17% 高氧化锌配合 29% 石英与极低氧化铝（5% 高岭土），是标准的硅酸锌（硅锌矿）结晶釉骨架；在氧化焰中以 2% 金红石作晶核，冷却时析出霜白淡金的雪花微晶。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/51/l_18051.5cd8550a1a504.jpg",
+    "referenceUrl": "https://glazy.org/recipes/18051",
+    "sourceName": "Glazy #18051"
+  },
+  {
+    "id": "g345169",
+    "code": "GLAZY #345169",
+    "difficulty": "hard",
+    "nameEn": "ArtLab Bubblegum Pink (Chrome-Tin)",
+    "nameZh": "中温铬锡泡泡糖粉红釉 (Bubblegum Pink)",
+    "coneLabel": "Cone 6 (~1222°C)",
+    "firing": "mid",
+    "atmosphere": "oxidation",
+    "colorId": "raspberry_red",
+    "colorSwatch": "#C96A88",
+    "distractorColors": [
+      "copper_green",
+      "matte_white",
+      "iron_red"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Wollastonite",
+        "nameZh": "硅灰石",
+        "amount": 28.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Potash Feldspar",
+        "nameZh": "钾长石",
+        "amount": 26.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Ferro Frit 3134",
+        "nameZh": "3134 硼钙熔块",
+        "amount": 20.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Kaolin",
+        "nameZh": "高岭土",
+        "amount": 14.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 12.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Tin Oxide",
+        "nameZh": "氧化锡",
+        "amount": 6.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Titanium Dioxide",
+        "nameZh": "二氧化钛",
+        "amount": 1.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Chrome Oxide",
+        "nameZh": "氧化铬",
+        "amount": 0.04,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "High Calcium (28% Wollastonite) + 20% Frit 3134 + 6% Tin Oxide + an ultra-tiny 0.04% Chrome Oxide!",
+    "hintZh": "高钙（28% 硅灰石）+ 20% 3134 熔块 + 6% 氧化锡 + 仅 0.04% 极微量氧化铬——氧化铬遇见大量氧化锡会变成绿色还是粉色？",
+    "explanationEn": "Classic chrome-tin pink chemistry! Although Chrome Oxide normally fires opaque green, an ultra-trace amount (0.04%) in a high-calcium (28% wollastonite), high-tin (6% Tin Oxide) Cone 6 oxidation glaze forms chrome-tin sphene, turning bright bubblegum pink.",
+    "explanationZh": "经典的铬锡红化学奇迹：氧化铬常规下呈不透明绿，但仅 0.04% 的极微量氧化铬在高钙（28% 硅灰石）与高锡（6% 氧化锡）的 Cone 6 氧化釉中生成铬锡榍石，奇迹般呈现出明艳的泡泡糖粉红。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/69/l_345169.647e05402bccc.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/345169",
+    "sourceName": "Glazy #345169"
+  },
+  {
+    "id": "g68659",
+    "code": "GLAZY #68659",
+    "difficulty": "hard",
+    "nameEn": "Red Jacket (Cone 6 Kaki / Iron Red)",
+    "nameZh": "中温柿红铁红釉 (Red Jacket Kaki)",
+    "coneLabel": "Cone 5–6 (~1196–1222°C)",
+    "firing": "mid",
+    "atmosphere": "oxidation",
+    "colorId": "iron_red",
+    "colorSwatch": "#8F3124",
+    "distractorColors": [
+      "tenmoku_black",
+      "honey_amber",
+      "copper_red"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Nepheline Syenite",
+        "nameZh": "霞石正长岩",
+        "amount": 43.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 19.5,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Talc",
+        "nameZh": "滑石",
+        "amount": 18.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Bone Ash (Tricalcium Phosphate)",
+        "nameZh": "骨灰（磷酸钙）",
+        "amount": 15.5,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Lithium Carbonate",
+        "nameZh": "碳酸锂",
+        "amount": 4.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Yellow Iron Oxide",
+        "nameZh": "氧化铁黄",
+        "amount": 11.5,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Bentonite",
+        "nameZh": "膨润土",
+        "amount": 2.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "4% Lithium Carbonate + 43% Nepheline Syenite (boron-free Cone 6!) + 18% Talc + 15.5% Bone Ash + 11.5% Iron Oxide.",
+    "hintZh": "4% 碳酸锂 + 43% 霞石正长岩实现无硼中温，再配 18% 滑石 + 15.5% 骨灰与 11.5% 高浓度氧化铁——骨灰让高铁不再发黑！",
+    "explanationEn": "A masterclass in iron-red (Kaki) chemistry: 4% Lithium Carbonate fluxes this boron-free recipe to Cone 5–6 oxidation. High phosphorus (15.5% Bone Ash) and magnesium (18% Talc) force the supersaturated 11.5% iron oxide to crystallize as red hematite (Fe2O3) on cooling rather than staying black.",
+    "explanationZh": "电窑中温柿红（铁红）典范：4% 碳酸锂配高霞石正长岩实现无硼 Cone 5–6 氧化成熟；高磷（15.5% 骨灰）与高镁（18% 滑石）促使过饱和的 11.5% 氧化铁在冷却时析出赤铁矿晶体，呈现浓烈柿红色。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/59/l_68659.5ecc05f7dba5d.jpg?width=640&height=640&quality=72&format=webp",
+    "referenceUrl": "https://glazy.org/recipes/68659",
+    "sourceName": "Glazy #68659"
+  },
+  {
+    "id": "g9792",
+    "code": "GLAZY #9792",
+    "difficulty": "hard",
+    "nameEn": "Selsor Chun (Cone 6 Opalescent Blue)",
+    "nameZh": "塞尔索中温乳光钧蓝釉 (Selsor Chun)",
+    "coneLabel": "Cone 6 (~1222°C)",
+    "firing": "mid",
+    "atmosphere": "both",
+    "colorId": "chun_blue",
+    "colorSwatch": "#7DA7C4",
+    "distractorColors": [
+      "copper_green",
+      "turquoise_blue",
+      "floating_blue"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Potash Feldspar (FFF)",
+        "nameZh": "钾长石 (FFF)",
+        "amount": 34.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 30.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Ferro Frit 3134",
+        "nameZh": "3134 硼钙熔块",
+        "amount": 17.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 10.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Dolomite",
+        "nameZh": "白云石",
+        "amount": 6.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Zinc Oxide",
+        "nameZh": "氧化锌",
+        "amount": 3.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Copper Carbonate",
+        "nameZh": "碳酸铜",
+        "amount": 3.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Rutile",
+        "nameZh": "金红石",
+        "amount": 3.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Bentonite",
+        "nameZh": "膨润土",
+        "amount": 2.0,
+        "isAdditive": true
+      }
+    ],
+    "hintEn": "17% Frit 3134 + high Silica (30%) + ZERO Kaolin (low alumina for boron opalescence!) + 3% Copper + 3% Rutile.",
+    "hintZh": "17% 3134 硼熔块 + 30% 高石英 + 零高岭土（经典硼硅分相乳光条件），外加 3% 碳酸铜与 3% 金红石。",
+    "explanationEn": "17% Ferro Frit 3134 matures this clay-free, high-silica glaze at Cone 6 (oxidation or reduction). Boron plus low alumina induces opalescent Chun phase separation, turning 3% copper + 3% rutile into a luminous, milky blue-green Chun glaze.",
+    "explanationZh": "17% 3134 熔块与 30% 高石英在零高岭土（极低氧化铝）条件下引发强烈硼硅分相乳浊；在 Cone 6 氧化或还原焰中，3% 碳酸铜与 3% 金红石呈现出梦幻的乳光天青钧蓝色。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/92/l_9792.5acef1fae8990.jpg",
+    "referenceUrl": "https://glazy.org/recipes/9792",
+    "sourceName": "Glazy #9792"
+  },
+  {
+    "id": "g17068",
+    "code": "GLAZY #17068",
+    "difficulty": "hard",
+    "nameEn": "Low Chappell Floating Blue",
+    "nameZh": "低温硼系浮蓝窑变釉 (Low Floating Blue)",
+    "coneLabel": "Cone 05–04 (~1030–1060°C)",
+    "firing": "low",
+    "atmosphere": "oxidation",
+    "colorId": "floating_blue",
+    "colorSwatch": "#3B6487",
+    "distractorColors": [
+      "cobalt_blue",
+      "turquoise_blue",
+      "honey_amber"
+    ],
+    "ingredients": [
+      {
+        "nameEn": "Ferro Frit 3134",
+        "nameZh": "3134 硼钙熔块",
+        "amount": 63.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Silica (Quartz)",
+        "nameZh": "石英（二氧化硅）",
+        "amount": 11.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Potash Feldspar",
+        "nameZh": "钾长石",
+        "amount": 10.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Kaolin",
+        "nameZh": "高岭土",
+        "amount": 8.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Dolomite",
+        "nameZh": "白云石",
+        "amount": 5.0,
+        "isAdditive": false
+      },
+      {
+        "nameEn": "Whiting (Calcium Carbonate)",
+        "nameZh": "方解石（碳酸钙）",
+        "amount": 3.0,
         "isAdditive": false
       },
       {
         "nameEn": "Rutile",
         "nameZh": "金红石",
-        "amount": 5.0,
+        "amount": 4.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Red Iron Oxide",
+        "nameZh": "氧化铁红",
+        "amount": 2.0,
+        "isAdditive": true
+      },
+      {
+        "nameEn": "Cobalt Oxide",
+        "nameZh": "氧化钴",
+        "amount": 1.0,
         "isAdditive": true
       }
     ],
-    "hintEn": "Zero cobalt and zero copper! Yet 5% Rutile (titanium + trace iron) in a high-silica, high-dolomite Cone 10 reduction glaze creates opalescent blue!",
-    "hintZh": "不含任何钴和铜！但 5% 金红石（含钛与微量铁）在高硅高白云石的高温还原釉中会发生强烈的光学分相呈蓝！",
-    "explanationEn": "Without a single drop of cobalt, 5% Rutile (titanium dioxide + trace iron) in a high-silica (35.8%), high-magnesia (17.1% Dolomite) Cone 10 reduction base triggers titanium-induced phase separation and ferrous-titanium light scattering—producing a luminous medium-to-pale opal blue!",
-    "explanationZh": "完全不含氧化钴的“无钴蓝”奇观：在高石英（35.8%）与高白云石（17.1%）的 Cone 10 高温还原熔体中，5% 金红石中的钛与微量铁共同触发微晶分相与瑞利散射，烧出如蛋白石般通透柔美的乳光蓝色。",
-    "imageUrl": "",
-    "referenceUrl": "https://www.lindaarbuckle.com/handouts/highfire-glaze-recipes.htm",
-    "sourceName": "Linda Arbuckle Ceramics"
+    "hintEn": "Don't assume Floating Blue is always Cone 6! Look at the 63% Ferro Frit 3134 paired with the classic 4% Rutile + 2% Iron + 1% Cobalt trio.",
+    "hintZh": "别以为浮蓝只有中温！注意高达 63% 的 3134 熔块，它把经典的“4% 金红石 + 2% 铁红 + 1% 氧化钴”搬到了低温区间！",
+    "explanationEn": "A clever twist on classic Cone 6 Floating Blue: replacing Gerstley Borate/Nepheline Syenite with 63% Ferro Frit 3134 drops the firing temperature to Low-Fire (Cone 05–04) oxidation while keeping the same 4% Rutile + 2% Iron + 1% Cobalt floating-blue phase separation.",
+    "explanationZh": "巧用 63% 的 3134 硼钙熔块替代中温基釉，成功将经典“金红石 + 铁 + 钴”浮蓝配方迁移至低温 Cone 05–04 氧化焰，烧出浓郁流动的窑变浮蓝。",
+    "imageUrl": "https://cdn.glazy.org/public/uploads/recipes/68/l_17068.5a8f22dac37ee.png",
+    "referenceUrl": "https://glazy.org/recipes/17068",
+    "sourceName": "Glazy #17068"
   }
 ];
 
@@ -3185,6 +3305,7 @@
         nameEn: q.nameEn,
         coneLabel: q.coneLabel,
         colorSwatch: q.colorSwatch,
+        imageUrl: q.imageUrl,
         referenceUrl: q.referenceUrl,
         gained,
         firingOk,
@@ -3211,7 +3332,11 @@
       const img = document.getElementById('reveal-photo');
       const fallback = document.getElementById('reveal-photo-fallback');
       const zoomHint = document.getElementById('photo-zoom-hint');
+      const photoBadge = document.getElementById('reveal-photo-badge');
+      const zoomPill = document.getElementById('reveal-zoom-pill');
       img.classList.remove('hidden');
+      photoBadge.classList.remove('hidden');
+      zoomPill.classList.remove('hidden');
       fallback.classList.add('hidden');
       zoomHint.classList.remove('hidden');
       fallback.style.background = `linear-gradient(135deg, ${q.colorSwatch} 0%, #2C2A29 140%)`;
@@ -3219,6 +3344,8 @@
       document.getElementById('fallback-code').textContent = q.code;
       img.onerror = () => {
         img.classList.add('hidden');
+        photoBadge.classList.add('hidden');
+        zoomPill.classList.add('hidden');
         fallback.classList.remove('hidden');
         zoomHint.classList.add('hidden');
       };
@@ -3226,6 +3353,8 @@
         img.src = q.imageUrl;
       } else {
         img.classList.add('hidden');
+        photoBadge.classList.add('hidden');
+        zoomPill.classList.add('hidden');
         fallback.classList.remove('hidden');
         zoomHint.classList.add('hidden');
       }
@@ -3242,7 +3371,8 @@
       const refLink = document.getElementById('reveal-ref-link');
       refLink.href = q.referenceUrl;
       refLink.textContent = q.referenceUrl;
-      document.getElementById('reveal-ref-source').textContent = `参考来源 · Verified Source (${q.sourceName || 'Digitalfire'})`;
+      document.getElementById('open-glazy-btn').href = q.referenceUrl;
+      document.getElementById('reveal-ref-source').textContent = `Glazy 实证来源 · Verified on ${q.sourceName || 'Glazy'}`;
 
       document.getElementById('next-question-btn').textContent =
         state.currentIndex + 1 === state.questions.length ? '查看最终成绩 · View Results' : '下一题 · Next Recipe →';
@@ -3295,7 +3425,9 @@
       document.getElementById('result-history-list').innerHTML = state.history.map((item) => `
         <div class="py-4 first:pt-0 last:pb-0">
           <div class="flex items-center gap-3 mb-2">
-            <span class="glaze-orb w-8 h-8 rounded-full shrink-0 border border-black/10" style="background-color: ${item.colorSwatch};"></span>
+            <button type="button" data-zoom-img="${item.imageUrl}" data-zoom-cap="${item.code} · ${item.nameZh} (${item.nameEn})" class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-[#D8CEBF] bg-stone-200 cursor-zoom-in group" title="放大试片 · Inspect Test Tile">
+              <img src="${item.imageUrl}" referrerpolicy="no-referrer" alt="${item.nameEn}" class="w-full h-full object-cover transition duration-300 group-hover:scale-110" onerror="this.style.display='none'; this.parentElement.style.backgroundColor='${item.colorSwatch}';" />
+            </button>
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-stone-900">
                 <span><span class="font-mono-num text-[#A64B2A] mr-1">#${item.index}</span>${item.code} · <span class="lang-zh">${item.nameZh}</span></span>
@@ -3345,8 +3477,14 @@
     });
 
     document.getElementById('result-history-list').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-copy-url]');
-      if (btn) copyText(btn.dataset.copyUrl);
+      const copyBtn = e.target.closest('button[data-copy-url]');
+      if (copyBtn) { copyText(copyBtn.dataset.copyUrl); return; }
+      const zoomBtn = e.target.closest('button[data-zoom-img]');
+      if (zoomBtn && zoomBtn.dataset.zoomImg) {
+        document.getElementById('modal-photo-img').src = zoomBtn.dataset.zoomImg;
+        document.getElementById('modal-photo-caption').textContent = zoomBtn.dataset.zoomCap || '';
+        document.getElementById('photo-modal').classList.remove('hidden');
+      }
     });
 
     document.getElementById('lang-toggle-btn').addEventListener('click', () => {
